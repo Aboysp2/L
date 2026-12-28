@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لاباركوه انجلش | Labarkoh English</title>
-<link rel="icon" type="image/jpeg" href="1000093486.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -72,17 +71,18 @@
     font-size: 22px;
     font-weight: 900;
     line-height: 1.1;
-    letter-spacing: -0.2px;
     background: linear-gradient(90deg, var(--chad-blue) 0%, var(--chad-blue) 35%, #d99b00 35%, #d99b00 66%, var(--chad-red) 66%, var(--chad-red) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .brand-title span { font-size: 11.5px; color: var(--muted); font-family: 'Poppins', sans-serif; font-weight: 600; }
-  .app-icon {
-    width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+  .app-icon-box {
+    width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
     border: 2.5px solid var(--chad-yellow); box-shadow: 0 3px 10px rgba(0,38,100,0.18); flex-shrink: 0;
+    background: var(--chad-blue);
   }
+  .app-icon-box img, .app-icon-box svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .container { max-width: 1040px; margin: 0 auto; padding: 20px 18px; }
   .hero {
@@ -103,7 +103,12 @@
   .hero-copy h2 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
   .hero-copy p { font-size: 14.5px; opacity: 0.94; line-height: 1.65; }
   .hero-brand { display: flex; align-items: center; justify-content: flex-end; }
-  .hero-icon { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; border: 3px solid var(--chad-yellow); box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
+  .hero-icon-box {
+    width: 86px; height: 86px; border-radius: 50%; overflow: hidden;
+    border: 3px solid var(--chad-yellow); box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+    background: var(--chad-blue); flex-shrink: 0;
+  }
+  .hero-icon-box img, .hero-icon-box svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .toolbar {
     background: var(--card); border: 1.5px solid var(--border); border-radius: 20px;
@@ -132,59 +137,45 @@
   .lesson-card .en-sub { font-size: 12px; color: var(--muted); font-family: 'Poppins', sans-serif; direction: ltr; width: 100%; text-align: left; }
   .lesson-meta { width: 100%; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border); }
 
+  .view-hidden { display: none !important; }
+  .lesson-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .btn { border: none; border-radius: 14px; padding: 10px 18px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer; }
+  .btn-back { background: var(--card); border: 1.5px solid var(--border); color: var(--text); box-shadow: 0 3px 0 #e2e8f0; }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 0 var(--primary-dark); }
+  .btn-secondary { background: var(--secondary); color: #fff; box-shadow: 0 4px 0 #0369a1; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn { padding: 9px 16px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--card); font-family: 'Cairo', sans-serif; font-weight: 800; cursor: pointer; }
+  .tab-btn.active { background: var(--chad-blue); color: #fff; border-color: var(--chad-blue); }
+  .tip-box { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 16px; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; }
+  .phrase-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 3px 0 #e2e8f0;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  .phrase-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: #eff6ff; color: var(--chad-blue); margin-bottom: 6px; }
+  .phrase-en { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; color: #0f172a; direction: ltr; text-align: left; margin-bottom: 4px; }
+  .phrase-ar { font-size: 15px; color: #334155; font-weight: 700; }
+  .audio-btns { display: flex; flex-direction: column; gap: 6px; }
+  .audio-btn { width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid #bae6fd; background: #f0f9ff; color: #0369a1; font-size: 18px; cursor: pointer; }
+  .audio-btn.slow { font-size: 11.5px; font-weight: 800; height: 28px; }
+  .flashcard-wrap { max-width: 540px; margin: 18px auto; }
+  .flashcard {
+    background: var(--card); border: 2.5px solid var(--chad-blue); border-radius: 26px;
+    min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 28px; text-align: center; cursor: pointer; box-shadow: 0 8px 0 #cbd5e1;
+  }
+  .fc-hint { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .fc-main { font-size: 25px; font-weight: 800; margin-bottom: 14px; }
+  .fc-controls { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+  .quiz-box { max-width: 600px; margin: 12px auto; background: var(--card); border: 1.5px solid var(--border); border-radius: 24px; padding: 26px; box-shadow: 0 6px 0 #e2e8f0; }
+  .quiz-q { font-size: 20px; font-weight: 800; margin-bottom: 18px; text-align: center; }
+  .quiz-options { display: grid; gap: 10px; }
+  .quiz-opt { padding: 14px 18px; border: 1.5px solid var(--border); border-radius: 16px; background: #f8fafc; font-family: 'Cairo', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .quiz-opt.correct { background: #dcfce7; border-color: var(--primary); color: var(--primary-dark); }
+  .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: var(--danger); }
+  .quiz-feedback { margin-top: 14px; text-align: center; font-weight: 800; }
+
   footer {
     max-width: 1040px; margin: 36px auto 0; padding: 18px 20px;
     background: var(--card); border-top: 4px solid var(--chad-red);
-    border-radius: 20px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.05);
-  }
-  .chad-flag-bar { display: flex; height: 6px; width: 150px; margin: 0 auto 10px; border-radius: 999px; overflow: hidden; }
-  .chad-flag-bar span:nth-child(1) { flex: 1; background: var(--chad-blue); }
-  .chad-flag-bar span:nth-child(2) { flex: 1; background: var(--chad-yellow); }
-  .chad-flag-bar span:nth-child(3) { flex: 1; background: var(--chad-red); }
-  footer p { font-weight: 800; color: var(--chad-blue); font-size: 15px; }
-</style>
-</head>
-<body>
-<header>
-  <div class="header-inner">
-    <div class="stats">
-      <div class="stat-pill done">✅ <span id="stat-done">0</span>/40</div>
-      <div class="stat-pill xp">⭐ <span id="stat-xp">0</span> XP</div>
-      <div class="stat-pill streak">🔥 <span id="stat-streak">1</span></div>
-    </div>
-    <div class="brand">
-      <div class="brand-title">
-        <h1>لاباركوه انجلش</h1>
-        <span>Labarkoh English • 650+ Phrases</span>
-      </div>
-      <img class="app-icon" src="1000093486.jpg" alt="أيقونة لاباركوه انجلش">
-    </div>
-  </div>
-</header>
-<div class="container">
-  <div class="hero">
-    <div class="progress-wrap">
-      <div class="progress-label"><span>تقدّمك الكلي</span><span>0%</span></div>
-      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
-    </div>
-    <div class="hero-copy">
-      <h2>تعلّم الإنجليزية اليومية بذكاء! 🚀</h2>
-      <p>جميع دروس وعبارات كتاب <strong>650+ English Phrases for Everyday Speaking</strong> (40 موضوعاً حقيقياً) في تطبيق تفاعلي واحد مع النطق الصوتي، البطاقات التعليمية، والاختبارات السريعة.</p>
-    </div>
-    <div class="hero-brand"><img class="hero-icon" src="1000093486.jpg" alt="شعار لاباركوه انجلش"></div>
-  </div>
-  <div class="toolbar">
-    <button class="filter-btn active">الكل (40)</button>
-    <button class="filter-btn">الأساسيات</button>
-    <button class="filter-btn">الحياة اليومية</button>
-    <button class="filter-btn">التسوّق والخدمات</button>
-    <button class="filter-btn">المحادثة المتقدمة</button>
-    <input type="text" class="search-input" placeholder="ابحث عن درس أو موضوع (مثلاً: المطعم، السفر، التحيات...)">
-  </div>
-</div>
-<footer>
-  <div class="chad-flag-bar"><span></span><span></span><span></span></div>
-  <p>تم تطوير هذا البرنامج في مركز لاباركوه التشادي للغات</p>
-</footer>
-</body>
-</html>
+    border-radius:
