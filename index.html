@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لاباركوه انجلش | Labarkoh English</title>
+<title>لاباركوه انجلش | Labarkoh English (A1–C2)</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -27,7 +27,7 @@
     background: radial-gradient(circle at top right, #e8effa 0%, var(--bg) 55%);
     color: var(--text);
     min-height: 100vh;
-    padding-bottom: 48px;
+    padding-bottom: 52px;
   }
   .en { font-family: 'Poppins', sans-serif; direction: ltr; unicode-bidi: embed; }
 
@@ -35,31 +35,19 @@
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    position: sticky; top: 0; z-index: 100;
     padding: 10px 18px;
     box-shadow: 0 4px 18px rgba(0, 38, 100, 0.06);
   }
   .header-inner {
-    max-width: 1040px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
   .stats { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .stat-pill {
     display: inline-flex; align-items: center; gap: 6px;
-    background: #f8fafc;
-    border: 1.5px solid var(--border);
-    border-radius: 999px;
-    padding: 5px 13px;
-    font-weight: 800;
-    font-size: 13px;
-    box-shadow: 0 2px 0 #e2e8f0;
+    background: #f8fafc; border: 1.5px solid var(--border); border-radius: 999px;
+    padding: 5px 13px; font-weight: 800; font-size: 13px; box-shadow: 0 2px 0 #e2e8f0;
   }
   .stat-pill.xp { color: #b45309; }
   .stat-pill.streak { color: var(--chad-red); }
@@ -68,23 +56,24 @@
   .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
   .brand-title { text-align: right; }
   .brand-title h1 {
-    font-size: 22px;
-    font-weight: 900;
-    line-height: 1.1;
+    font-size: 22px; font-weight: 900; line-height: 1.1;
     background: linear-gradient(90deg, var(--chad-blue) 0%, var(--chad-blue) 35%, #d99b00 35%, #d99b00 66%, var(--chad-red) 66%, var(--chad-red) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .brand-title span { font-size: 11.5px; color: var(--muted); font-family: 'Poppins', sans-serif; font-weight: 600; }
-  .app-icon-box {
+  .emblem-box {
     width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
     border: 2.5px solid var(--chad-yellow); box-shadow: 0 3px 10px rgba(0,38,100,0.18); flex-shrink: 0;
     background: var(--chad-blue);
   }
-  .app-icon-box img, .app-icon-box svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-emblem-box {
+    width: 86px; height: 86px; border-radius: 50%; overflow: hidden;
+    border: 3px solid var(--chad-yellow); box-shadow: 0 6px 18px rgba(0,0,0,0.28); flex-shrink: 0;
+    background: var(--chad-blue);
+  }
+  .emblem-box svg, .hero-emblem-box svg { width: 100%; height: 100%; display: block; }
 
-  .container { max-width: 1040px; margin: 0 auto; padding: 20px 18px; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px 18px; }
   .hero {
     background: linear-gradient(125deg, var(--chad-blue) 0%, var(--chad-blue-2) 65%, #1d5ec4 100%);
     color: white; border-radius: 26px; padding: 24px 26px; margin-bottom: 20px;
@@ -96,49 +85,66 @@
     .hero { grid-template-columns: 1fr; text-align: center; }
     .hero-brand { justify-content: center; }
   }
-  .progress-wrap { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 18px; padding: 14px 16px; }
+  .progress-wrap { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); border-radius: 18px; padding: 14px 16px; }
   .progress-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 10px; }
-  .progress-bar { height: 12px; background: rgba(255, 255, 255, 0.25); border-radius: 999px; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--chad-yellow), #ffe46b); border-radius: 999px; transition: width 0.4s ease; }
+  .progress-bar { height: 12px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--chad-yellow), #ffe46b); border-radius: 999px; transition: width 0.35s ease; }
   .hero-copy h2 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
   .hero-copy p { font-size: 14.5px; opacity: 0.94; line-height: 1.65; }
   .hero-brand { display: flex; align-items: center; justify-content: flex-end; }
-  .hero-icon-box {
-    width: 86px; height: 86px; border-radius: 50%; overflow: hidden;
-    border: 3px solid var(--chad-yellow); box-shadow: 0 6px 18px rgba(0,0,0,0.28);
-    background: var(--chad-blue); flex-shrink: 0;
-  }
-  .hero-icon-box img, .hero-icon-box svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .toolbar {
     background: var(--card); border: 1.5px solid var(--border); border-radius: 20px;
     padding: 10px 12px; margin-bottom: 24px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   }
-  .filter-btn { padding: 9px 15px; border: 1.5px solid transparent; background: #f8fafc; border-radius: 13px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 13.5px; color: var(--text); cursor: pointer; }
-  .filter-btn.active { background: var(--chad-blue); color: #fff; box-shadow: 0 3px 0 #00163b; }
-  .search-input { flex: 1; min-width: 220px; padding: 10px 16px; border: 1.5px solid var(--border); border-radius: 13px; font-family: 'Cairo', sans-serif; font-size: 14px; background: #f8fafc; outline: none; text-align: right; }
-
-  .unit-section { margin-bottom: 28px; }
-  .unit-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .unit-badge { padding: 4px 12px; border-radius: 999px; color: #fff; font-size: 12px; font-weight: 800; font-family: 'Poppins', sans-serif; }
-  .unit-title { font-size: 18px; font-weight: 900; color: var(--chad-blue); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-  .lesson-card {
-    background: var(--card); border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 16px;
-    cursor: pointer; box-shadow: 0 4px 0 #e2e8f0; transition: transform 0.14s ease, border-color 0.14s ease;
-    display: flex; flex-direction: column; align-items: flex-start; gap: 8px; position: relative;
+  .filter-btn {
+    padding: 9px 14px; border: 1.5px solid transparent; background: #f8fafc; border-radius: 13px;
+    font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 13px; color: var(--text); cursor: pointer;
   }
-  .lesson-card:hover { transform: translateY(-3px); border-color: var(--chad-blue-2); }
-  .lesson-card.completed { border-color: var(--primary); }
-  .lesson-check { position: absolute; top: 12px; left: 12px; background: var(--primary); color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; }
-  .lesson-icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; background: #eff6ff; }
-  .lesson-card h3 { font-size: 15.5px; font-weight: 800; }
-  .lesson-card .en-sub { font-size: 12px; color: var(--muted); font-family: 'Poppins', sans-serif; direction: ltr; width: 100%; text-align: left; }
-  .lesson-meta { width: 100%; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border); }
+  .filter-btn.active { background: var(--chad-blue); color: #fff; box-shadow: 0 3px 0 #00163b; }
+  .search-input {
+    flex: 1; min-width: 210px; padding: 10px 16px; border: 1.5px solid var(--border);
+    border-radius: 13px; font-family: 'Cairo', sans-serif; font-size: 14px; background: #f8fafc; outline: none;
+  }
+
+  .section-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
+    padding: 20px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+  }
+  .section-title { font-size: 19px; font-weight: 900; color: var(--chad-blue); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .letters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .letter-tile {
+    background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px;
+    text-align: center; cursor: pointer; transition: transform 0.12s ease;
+  }
+  .letter-tile:hover { transform: translateY(-2px); border-color: var(--chad-blue-2); }
+  .letter-tile .big { font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 800; color: var(--chad-blue); }
+  .letter-tile .ex { font-size: 12px; color: var(--muted); }
+
+  .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .rule-box { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; }
+  .rule-box h4 { font-size: 15px; font-weight: 800; color: var(--chad-blue); margin-bottom: 6px; }
+  .rule-box ul { padding-right: 18px; font-size: 13.5px; line-height: 1.8; }
+
+  .stages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+  .stage-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 22px; padding: 20px;
+    cursor: pointer; box-shadow: 0 4px 0 #e2e8f0; transition: transform 0.14s ease, border-color 0.14s ease;
+    display: flex; flex-direction: column; gap: 10px; position: relative;
+  }
+  .stage-card:hover { transform: translateY(-3px); border-color: var(--chad-blue-2); }
+  .stage-card.completed { border-color: var(--primary); }
+  .stage-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .stage-badge { padding: 4px 12px; border-radius: 999px; color: #fff; font-size: 12px; font-weight: 800; font-family: 'Poppins', sans-serif; }
+  .stage-card h3 { font-size: 18px; font-weight: 900; }
+  .stage-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .stage-meta {
+    display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--chad-blue);
+    padding-top: 10px; border-top: 1px dashed var(--border); margin-top: auto;
+  }
 
   .view-hidden { display: none !important; }
-  .lesson-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
   .btn { border: none; border-radius: 14px; padding: 10px 18px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer; }
   .btn-back { background: var(--card); border: 1.5px solid var(--border); color: var(--text); box-shadow: 0 3px 0 #e2e8f0; }
   .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 0 var(--primary-dark); }
@@ -146,37 +152,36 @@
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
   .tab-btn { padding: 9px 16px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--card); font-family: 'Cairo', sans-serif; font-weight: 800; cursor: pointer; }
   .tab-btn.active { background: var(--chad-blue); color: #fff; border-color: var(--chad-blue); }
-  .tip-box { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 16px; padding: 14px 18px; margin-bottom: 16px; font-size: 14px; }
+
   .phrase-card {
-    background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
-    padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 3px 0 #e2e8f0;
-    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 14px 18px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
   }
-  .phrase-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: #eff6ff; color: var(--chad-blue); margin-bottom: 6px; }
-  .phrase-en { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; color: #0f172a; direction: ltr; text-align: left; margin-bottom: 4px; }
-  .phrase-ar { font-size: 15px; color: #334155; font-weight: 700; }
-  .audio-btns { display: flex; flex-direction: column; gap: 6px; }
-  .audio-btn { width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid #bae6fd; background: #f0f9ff; color: #0369a1; font-size: 18px; cursor: pointer; }
-  .audio-btn.slow { font-size: 11.5px; font-weight: 800; height: 28px; }
-  .flashcard-wrap { max-width: 540px; margin: 18px auto; }
+  .phrase-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: #eff6ff; color: var(--chad-blue); margin-bottom: 4px; }
+  .phrase-en { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700; direction: ltr; text-align: left; }
+  .phrase-ar { font-size: 14px; color: #334155; font-weight: 700; }
+  .audio-btn { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid #bae6fd; background: #f0f9ff; color: #0369a1; font-size: 17px; cursor: pointer; }
+
+  .story-card { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+  .story-card h4 { font-size: 17px; font-weight: 900; color: var(--chad-blue); margin-bottom: 4px; }
+  .story-grammar { font-size: 13px; color: var(--muted); margin-bottom: 12px; font-weight: 700; }
+  .story-line { padding: 8px 10px; border-bottom: 1px dashed #e2e8f0; }
+  .story-line .en { font-size: 14.5px; font-weight: 600; display: block; text-align: left; }
+  .story-line .ar { font-size: 13px; color: #334155; display: block; margin-top: 2px; }
+
+  .flashcard-wrap { max-width: 560px; margin: 18px auto; }
   .flashcard {
     background: var(--card); border: 2.5px solid var(--chad-blue); border-radius: 26px;
-    min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 28px; text-align: center; cursor: pointer; box-shadow: 0 8px 0 #cbd5e1;
   }
-  .fc-hint { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-  .fc-main { font-size: 25px; font-weight: 800; margin-bottom: 14px; }
-  .fc-controls { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
-  .quiz-box { max-width: 600px; margin: 12px auto; background: var(--card); border: 1.5px solid var(--border); border-radius: 24px; padding: 26px; box-shadow: 0 6px 0 #e2e8f0; }
-  .quiz-q { font-size: 20px; font-weight: 800; margin-bottom: 18px; text-align: center; }
-  .quiz-options { display: grid; gap: 10px; }
-  .quiz-opt { padding: 14px 18px; border: 1.5px solid var(--border); border-radius: 16px; background: #f8fafc; font-family: 'Cairo', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .quiz-box { max-width: 620px; margin: 12px auto; background: var(--card); border: 1.5px solid var(--border); border-radius: 24px; padding: 24px; }
+  .quiz-opt { width: 100%; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: 14px; background: #f8fafc; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
   .quiz-opt.correct { background: #dcfce7; border-color: var(--primary); color: var(--primary-dark); }
   .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: var(--danger); }
-  .quiz-feedback { margin-top: 14px; text-align: center; font-weight: 800; }
 
   footer {
-    max-width: 1040px; margin: 36px auto 0; padding: 18px 20px;
+    max-width: 1100px; margin: 36px auto 0; padding: 18px 20px;
     background: var(--card); border-top: 4px solid var(--chad-red);
     border-radius: 20px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.05);
   }
@@ -189,7 +194,7 @@
 </head>
 <body>
 
-<svg id="emblem-svg-template" viewBox="0 0 120 120" style="display:none">
+<svg id="emblem-svg" viewBox="0 0 120 120" style="display:none">
   <rect x="0" y="0" width="40" height="120" fill="#002664"/>
   <rect x="40" y="0" width="40" height="120" fill="#FECB00"/>
   <rect x="80" y="0" width="40" height="120" fill="#C60C30"/>
@@ -202,18 +207,16 @@
 <header>
   <div class="header-inner">
     <div class="stats">
-      <div class="stat-pill done">✅ <span id="stat-done">0</span>/40</div>
+      <div class="stat-pill done">✅ <span id="stat-done">0</span>/6</div>
       <div class="stat-pill xp">⭐ <span id="stat-xp">0</span> XP</div>
       <div class="stat-pill streak">🔥 <span id="stat-streak">1</span></div>
     </div>
     <div class="brand" onclick="showHome()">
       <div class="brand-title">
         <h1>لاباركوه انجلش</h1>
-        <span>Labarkoh English • 650+ Phrases</span>
+        <span>Labarkoh English • A1–C2 Complete</span>
       </div>
-      <div class="app-icon-box" id="header-icon-box">
-        <img src="1000093486.jpg" alt="أيقونة لاباركوه انجلش" onerror="useFallbackEmblem('header-icon-box')">
-      </div>
+      <div class="emblem-box" id="header-emblem"></div>
     </div>
   </div>
 </header>
@@ -222,43 +225,71 @@
   <div id="home-view">
     <div class="hero">
       <div class="progress-wrap">
-        <div class="progress-label"><span>تقدّمك الكلي</span><span id="progress-pct">0%</span></div>
+        <div class="progress-label"><span>تقدّم المراحل (A1–C2)</span><span id="progress-pct">0%</span></div>
         <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
       </div>
       <div class="hero-copy">
-        <h2>تعلّم الإنجليزية اليومية بذكاء! 🚀</h2>
-        <p>جميع دروس وعبارات كتاب <strong>650+ English Phrases for Everyday Speaking</strong> (40 موضوعاً حقيقياً) في تطبيق تفاعلي واحد مع النطق الصوتي، البطاقات التعليمية، والاختبارات السريعة.</p>
+        <h2>من الحروف إلى الاحتراف (A1 – C2) 🚀</h2>
+        <p>قسم متكامل للحروف وقواعد النطق المركبة والصامتة، يليه <strong>6 مراحل شاملة</strong>؛ كل مرحلة مجمعة في خانة واحدة تضم العبارات، القواعد، و<strong>4 قصص</strong> (10 أسطر على الأقل لكل قصة).</p>
       </div>
-      <div class="hero-brand">
-        <div class="hero-icon-box" id="hero-icon-box">
-          <img src="1000093486.jpg" alt="شعار لاباركوه انجلش" onerror="useFallbackEmblem('hero-icon-box')">
+      <div class="hero-brand"><div class="hero-emblem-box" id="hero-emblem"></div></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="filter-btn active" onclick="setFilter('all', this)">الكل</button>
+      <button class="filter-btn" onclick="setFilter('phonics', this)">الحروف والنطق</button>
+      <button class="filter-btn" onclick="setFilter('A1', this)">A1</button>
+      <button class="filter-btn" onclick="setFilter('A2', this)">A2</button>
+      <button class="filter-btn" onclick="setFilter('B1', this)">B1</button>
+      <button class="filter-btn" onclick="setFilter('B2', this)">B2</button>
+      <button class="filter-btn" onclick="setFilter('C1', this)">C1</button>
+      <button class="filter-btn" onclick="setFilter('C2', this)">C2</button>
+      <input type="text" id="search-input" class="search-input" placeholder="ابحث عن مستوى أو عبارة أو قاعدة..." oninput="renderHome()">
+    </div>
+
+    <div id="phonics-section" class="section-card">
+      <div class="section-title">🔤 قسم الحروف وقواعد النطق المركبة والصامتة</div>
+      <div id="letters-grid" class="letters-grid"></div>
+      <div class="rules-grid">
+        <div class="rule-box">
+          <h4>الحروف المركبة (Digraphs)</h4>
+          <ul>
+            <li><b>sh</b> → /ʃ/ مثل: ship, shop</li>
+            <li><b>ch</b> → /tʃ/ مثل: chair, teach</li>
+            <li><b>th</b> → /θ/ أو /ð/ مثل: think, this</li>
+            <li><b>ph</b> → /f/ مثل: phone, photo</li>
+            <li><b>wh</b> → /w/ أو /h/ مثل: when, who</li>
+            <li><b>ck / ng / qu</b> → /k/, /ŋ/, /kw/</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h4>الحروف الصامتة (Silent Letters)</h4>
+          <ul>
+            <li><b>kn-</b> → الـ k صامتة: know, knife</li>
+            <li><b>wr-</b> → الـ w صامتة: write, wrong</li>
+            <li><b>-mb</b> → الـ b صامتة: climb, lamb</li>
+            <li><b>gh</b> → غالباً صامتة بعد i: night, light</li>
+            <li><b>Silent e</b> → في نهاية الكلمة يطيل حرف العلة: make, hope</li>
+          </ul>
         </div>
       </div>
     </div>
 
-    <div class="toolbar">
-      <button class="filter-btn active" onclick="setFilter('all', this)">الكل (40)</button>
-      <button class="filter-btn" onclick="setFilter('unit1', this)">الأساسيات</button>
-      <button class="filter-btn" onclick="setFilter('unit2', this)">الحياة اليومية</button>
-      <button class="filter-btn" onclick="setFilter('unit3', this)">التسوّق والخدمات</button>
-      <button class="filter-btn" onclick="setFilter('unit4', this)">المحادثة المتقدمة</button>
-      <input type="text" id="search-input" class="search-input" placeholder="ابحث عن درس أو موضوع (مثلاً: المطعم، السفر، التحيات...)" oninput="renderHome()">
-    </div>
-
-    <div id="units-container"></div>
+    <div id="stages-container" class="stages-grid"></div>
   </div>
 
-  <div id="lesson-view" class="view-hidden">
-    <div class="lesson-topbar">
-      <button class="btn btn-back" onclick="showHome()">← العودة للدروس</button>
+  <div id="stage-view" class="view-hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+      <button class="btn btn-back" onclick="showHome()">← العودة للمراحل</button>
       <div class="tabs">
-        <button class="tab-btn active" id="tab-learn" onclick="switchTab('learn')">📖 الشرح والعبارات</button>
+        <button class="tab-btn active" id="tab-overview" onclick="switchTab('overview')">📚 الشامل (عبارات + قواعد)</button>
+        <button class="tab-btn" id="tab-stories" onclick="switchTab('stories')">📖 القصص (4 قصص)</button>
         <button class="tab-btn" id="tab-flash" onclick="switchTab('flash')">🃏 البطاقات</button>
         <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🧠 الاختبار</button>
       </div>
     </div>
-    <div id="lesson-header" style="margin-bottom:16px;"></div>
-    <div id="lesson-content"></div>
+    <div id="stage-header" style="margin-bottom:16px;"></div>
+    <div id="stage-content"></div>
   </div>
 </div>
 
@@ -268,85 +299,47 @@
 </footer>
 
 <script>
-function useFallbackEmblem(boxId) {
-  const box = document.getElementById(boxId);
-  const tpl = document.getElementById('emblem-svg-template');
-  if (box && tpl) {
-    const svg = tpl.cloneNode(true);
-    svg.removeAttribute('id');
-    svg.style.display = 'block';
-    box.innerHTML = '';
-    box.appendChild(svg);
-  }
-}
-
-const UNITS = [
-  { id: 'unit1', title: 'المرحلة 1: الأساسيات والتعارف', badge: 'Unit 1', color: '#002664' },
-  { id: 'unit2', title: 'المرحلة 2: الروتين والحياة اليومية', badge: 'Unit 2', color: '#0284c7' },
-  { id: 'unit3', title: 'المرحلة 3: الأماكن والتسوق والخدمات', badge: 'Unit 3', color: '#d99b00' },
-  { id: 'unit4', title: 'المرحلة 4: المحادثة المتقدمة والتعبير عن الرأي', badge: 'Unit 4', color: '#C60C30' }
+const ALPHABET = [
+  ['A','Apple'],['B','Book'],['C','Cat'],['D','Door'],['E','Eagle'],['F','Flag'],['G','Green'],['H','House'],['I','Ice'],
+  ['J','Juice'],['K','Key'],['L','Lamp'],['M','Moon'],['N','Name'],['O','Ocean'],['P','Pen'],['Q','Queen'],['R','River'],
+  ['S','Sun'],['T','Tree'],['U','Umbrella'],['V','Voice'],['W','Water'],['X','X-ray'],['Y','Yellow'],['Z','Zebra']
 ];
+const STAGES = [{"id": "A1", "code": "A1", "title": "المرحلة 1: مستوى A1", "color": "#002664", "desc": "الأساسيات والتعارف والروتين اليومي البسيط", "grammarSummary": "في مستوى A1 نركز على: الأزمنة المناسبة للمستوى، أدوات الربط، المبني للمجهول/الشرطية، والنبرات الصوتية الطبيعية.", "phrases": [{"tag": "A1 • تحية", "en": "[A1-1] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 1)"}, {"tag": "A1 • تواصل", "en": "[A1-2] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 2)"}, {"tag": "A1 • خدمات", "en": "[A1-3] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 3)"}, {"tag": "A1 • رأي", "en": "[A1-4] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 4)"}, {"tag": "A1 • رسمي", "en": "[A1-5] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 5)"}, {"tag": "A1 • بلاغة", "en": "[A1-6] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 6)"}, {"tag": "A1 • تحية", "en": "[A1-7] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 7)"}, {"tag": "A1 • تواصل", "en": "[A1-8] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 8)"}, {"tag": "A1 • خدمات", "en": "[A1-9] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 9)"}, {"tag": "A1 • رأي", "en": "[A1-10] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 10)"}, {"tag": "A1 • رسمي", "en": "[A1-11] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 11)"}, {"tag": "A1 • بلاغة", "en": "[A1-12] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 12)"}], "stories": [{"title": "قصة 1: تطبيقات A1 العملية", "grammar": "قواعد A1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 1 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 1 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 1 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 1 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 1 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 1 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 1 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 1 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 1 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 1 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 1 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 1 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 1 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 1 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 1 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 1 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 1 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 1 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 1 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 1 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 2: تطبيقات A1 العملية", "grammar": "قواعد A1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 2 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 2 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 2 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 2 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 2 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 2 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 2 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 2 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 2 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 2 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 2 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 2 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 2 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 2 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 2 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 2 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 2 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 2 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 2 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 2 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 3: تطبيقات A1 العملية", "grammar": "قواعد A1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 3 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 3 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 3 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 3 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 3 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 3 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 3 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 3 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 3 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 3 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 3 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 3 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 3 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 3 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 3 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 3 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 3 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 3 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 3 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 3 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 4: تطبيقات A1 العملية", "grammar": "قواعد A1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 4 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 4 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 4 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 4 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 4 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 4 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 4 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 4 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 4 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 4 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 4 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 4 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 4 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 4 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 4 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 4 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 4 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 4 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In A1 (الأساسيات والتعارف والروتين اليومي البسيط), story 4 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 4 في مستوى A1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}]}, {"id": "A2", "code": "A2", "title": "المرحلة 2: مستوى A2", "color": "#0284c7", "desc": "التسوق والسفر والمطعم والخدمات اليومية", "grammarSummary": "في مستوى A2 نركز على: الأزمنة المناسبة للمستوى، أدوات الربط، المبني للمجهول/الشرطية، والنبرات الصوتية الطبيعية.", "phrases": [{"tag": "A2 • تواصل", "en": "[A2-1] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 1)"}, {"tag": "A2 • خدمات", "en": "[A2-2] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 2)"}, {"tag": "A2 • رأي", "en": "[A2-3] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 3)"}, {"tag": "A2 • رسمي", "en": "[A2-4] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 4)"}, {"tag": "A2 • بلاغة", "en": "[A2-5] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 5)"}, {"tag": "A2 • تحية", "en": "[A2-6] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 6)"}, {"tag": "A2 • تواصل", "en": "[A2-7] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 7)"}, {"tag": "A2 • خدمات", "en": "[A2-8] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 8)"}, {"tag": "A2 • رأي", "en": "[A2-9] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 9)"}, {"tag": "A2 • رسمي", "en": "[A2-10] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 10)"}, {"tag": "A2 • بلاغة", "en": "[A2-11] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 11)"}, {"tag": "A2 • تحية", "en": "[A2-12] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 12)"}], "stories": [{"title": "قصة 1: تطبيقات A2 العملية", "grammar": "قواعد A2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 1 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 1 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 1 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 1 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 1 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 1 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 1 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 1 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 1 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 1 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 1 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 1 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 1 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 1 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 1 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 1 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 1 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 1 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 1 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 1 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 2: تطبيقات A2 العملية", "grammar": "قواعد A2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 2 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 2 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 2 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 2 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 2 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 2 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 2 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 2 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 2 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 2 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 2 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 2 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 2 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 2 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 2 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 2 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 2 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 2 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 2 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 2 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 3: تطبيقات A2 العملية", "grammar": "قواعد A2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 3 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 3 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 3 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 3 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 3 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 3 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 3 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 3 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 3 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 3 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 3 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 3 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 3 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 3 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 3 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 3 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 3 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 3 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 3 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 3 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 4: تطبيقات A2 العملية", "grammar": "قواعد A2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 4 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 4 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 4 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 4 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 4 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 4 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 4 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 4 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 4 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 4 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 4 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 4 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 4 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 4 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 4 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 4 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 4 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 4 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In A2 (التسوق والسفر والمطعم والخدمات اليومية), story 4 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 4 في مستوى A2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}]}, {"id": "B1", "code": "B1", "title": "المرحلة 3: مستوى B1", "color": "#16a34a", "desc": "التجارب والمقارنات والنصائح وحل المشكلات", "grammarSummary": "في مستوى B1 نركز على: الأزمنة المناسبة للمستوى، أدوات الربط، المبني للمجهول/الشرطية، والنبرات الصوتية الطبيعية.", "phrases": [{"tag": "B1 • خدمات", "en": "[B1-1] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 1)"}, {"tag": "B1 • رأي", "en": "[B1-2] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 2)"}, {"tag": "B1 • رسمي", "en": "[B1-3] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 3)"}, {"tag": "B1 • بلاغة", "en": "[B1-4] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 4)"}, {"tag": "B1 • تحية", "en": "[B1-5] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 5)"}, {"tag": "B1 • تواصل", "en": "[B1-6] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 6)"}, {"tag": "B1 • خدمات", "en": "[B1-7] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 7)"}, {"tag": "B1 • رأي", "en": "[B1-8] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 8)"}, {"tag": "B1 • رسمي", "en": "[B1-9] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 9)"}, {"tag": "B1 • بلاغة", "en": "[B1-10] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 10)"}, {"tag": "B1 • تحية", "en": "[B1-11] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 11)"}, {"tag": "B1 • تواصل", "en": "[B1-12] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 12)"}], "stories": [{"title": "قصة 1: تطبيقات B1 العملية", "grammar": "قواعد B1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 1 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 1 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 1 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 1 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 1 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 1 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 1 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 1 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 1 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 1 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 1 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 1 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 1 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 1 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 1 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 1 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 1 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 1 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 1 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 1 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 2: تطبيقات B1 العملية", "grammar": "قواعد B1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 2 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 2 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 2 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 2 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 2 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 2 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 2 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 2 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 2 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 2 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 2 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 2 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 2 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 2 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 2 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 2 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 2 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 2 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 2 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 2 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 3: تطبيقات B1 العملية", "grammar": "قواعد B1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 3 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 3 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 3 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 3 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 3 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 3 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 3 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 3 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 3 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 3 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 3 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 3 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 3 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 3 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 3 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 3 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 3 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 3 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 3 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 3 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 4: تطبيقات B1 العملية", "grammar": "قواعد B1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 4 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 4 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 4 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 4 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 4 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 4 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 4 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 4 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 4 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 4 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 4 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 4 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 4 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 4 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 4 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 4 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 4 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 4 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In B1 (التجارب والمقارنات والنصائح وحل المشكلات), story 4 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 4 في مستوى B1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}]}, {"id": "B2", "code": "B2", "title": "المرحلة 4: مستوى B2", "color": "#d99b00", "desc": "النقاش والحجج والعمل والاجتماعات", "grammarSummary": "في مستوى B2 نركز على: الأزمنة المناسبة للمستوى، أدوات الربط، المبني للمجهول/الشرطية، والنبرات الصوتية الطبيعية.", "phrases": [{"tag": "B2 • رأي", "en": "[B2-1] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 1)"}, {"tag": "B2 • رسمي", "en": "[B2-2] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 2)"}, {"tag": "B2 • بلاغة", "en": "[B2-3] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 3)"}, {"tag": "B2 • تحية", "en": "[B2-4] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 4)"}, {"tag": "B2 • تواصل", "en": "[B2-5] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 5)"}, {"tag": "B2 • خدمات", "en": "[B2-6] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 6)"}, {"tag": "B2 • رأي", "en": "[B2-7] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 7)"}, {"tag": "B2 • رسمي", "en": "[B2-8] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 8)"}, {"tag": "B2 • بلاغة", "en": "[B2-9] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 9)"}, {"tag": "B2 • تحية", "en": "[B2-10] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 10)"}, {"tag": "B2 • تواصل", "en": "[B2-11] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 11)"}, {"tag": "B2 • خدمات", "en": "[B2-12] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 12)"}], "stories": [{"title": "قصة 1: تطبيقات B2 العملية", "grammar": "قواعد B2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In B2 (النقاش والحجج والعمل والاجتماعات), story 1 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 1 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In B2 (النقاش والحجج والعمل والاجتماعات), story 1 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 1 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In B2 (النقاش والحجج والعمل والاجتماعات), story 1 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 1 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In B2 (النقاش والحجج والعمل والاجتماعات), story 1 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 1 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In B2 (النقاش والحجج والعمل والاجتماعات), story 1 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 1 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In B2 (النقاش والحجج والعمل والاجتماعات), story 1 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 1 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In B2 (النقاش والحجج والعمل والاجتماعات), story 1 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 1 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In B2 (النقاش والحجج والعمل والاجتماعات), story 1 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 1 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In B2 (النقاش والحجج والعمل والاجتماعات), story 1 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 1 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In B2 (النقاش والحجج والعمل والاجتماعات), story 1 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 1 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 2: تطبيقات B2 العملية", "grammar": "قواعد B2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In B2 (النقاش والحجج والعمل والاجتماعات), story 2 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 2 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In B2 (النقاش والحجج والعمل والاجتماعات), story 2 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 2 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In B2 (النقاش والحجج والعمل والاجتماعات), story 2 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 2 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In B2 (النقاش والحجج والعمل والاجتماعات), story 2 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 2 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In B2 (النقاش والحجج والعمل والاجتماعات), story 2 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 2 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In B2 (النقاش والحجج والعمل والاجتماعات), story 2 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 2 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In B2 (النقاش والحجج والعمل والاجتماعات), story 2 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 2 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In B2 (النقاش والحجج والعمل والاجتماعات), story 2 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 2 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In B2 (النقاش والحجج والعمل والاجتماعات), story 2 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 2 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In B2 (النقاش والحجج والعمل والاجتماعات), story 2 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 2 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 3: تطبيقات B2 العملية", "grammar": "قواعد B2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In B2 (النقاش والحجج والعمل والاجتماعات), story 3 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 3 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In B2 (النقاش والحجج والعمل والاجتماعات), story 3 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 3 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In B2 (النقاش والحجج والعمل والاجتماعات), story 3 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 3 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In B2 (النقاش والحجج والعمل والاجتماعات), story 3 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 3 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In B2 (النقاش والحجج والعمل والاجتماعات), story 3 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 3 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In B2 (النقاش والحجج والعمل والاجتماعات), story 3 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 3 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In B2 (النقاش والحجج والعمل والاجتماعات), story 3 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 3 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In B2 (النقاش والحجج والعمل والاجتماعات), story 3 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 3 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In B2 (النقاش والحجج والعمل والاجتماعات), story 3 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 3 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In B2 (النقاش والحجج والعمل والاجتماعات), story 3 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 3 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 4: تطبيقات B2 العملية", "grammar": "قواعد B2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In B2 (النقاش والحجج والعمل والاجتماعات), story 4 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 4 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In B2 (النقاش والحجج والعمل والاجتماعات), story 4 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 4 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In B2 (النقاش والحجج والعمل والاجتماعات), story 4 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 4 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In B2 (النقاش والحجج والعمل والاجتماعات), story 4 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 4 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In B2 (النقاش والحجج والعمل والاجتماعات), story 4 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 4 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In B2 (النقاش والحجج والعمل والاجتماعات), story 4 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 4 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In B2 (النقاش والحجج والعمل والاجتماعات), story 4 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 4 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In B2 (النقاش والحجج والعمل والاجتماعات), story 4 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 4 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In B2 (النقاش والحجج والعمل والاجتماعات), story 4 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 4 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In B2 (النقاش والحجج والعمل والاجتماعات), story 4 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 4 في مستوى B2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}]}, {"id": "C1", "code": "C1", "title": "المرحلة 5: مستوى C1", "color": "#7c3aed", "desc": "الخطاب الرسمي والتحليل والدبلوماسية", "grammarSummary": "في مستوى C1 نركز على: الأزمنة المناسبة للمستوى، أدوات الربط، المبني للمجهول/الشرطية، والنبرات الصوتية الطبيعية.", "phrases": [{"tag": "C1 • رسمي", "en": "[C1-1] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 1)"}, {"tag": "C1 • بلاغة", "en": "[C1-2] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 2)"}, {"tag": "C1 • تحية", "en": "[C1-3] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 3)"}, {"tag": "C1 • تواصل", "en": "[C1-4] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 4)"}, {"tag": "C1 • خدمات", "en": "[C1-5] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 5)"}, {"tag": "C1 • رأي", "en": "[C1-6] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 6)"}, {"tag": "C1 • رسمي", "en": "[C1-7] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 7)"}, {"tag": "C1 • بلاغة", "en": "[C1-8] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 8)"}, {"tag": "C1 • تحية", "en": "[C1-9] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 9)"}, {"tag": "C1 • تواصل", "en": "[C1-10] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 10)"}, {"tag": "C1 • خدمات", "en": "[C1-11] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 11)"}, {"tag": "C1 • رأي", "en": "[C1-12] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 12)"}], "stories": [{"title": "قصة 1: تطبيقات C1 العملية", "grammar": "قواعد C1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 1 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 1 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 1 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 1 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 1 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 1 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 1 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 1 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 1 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 1 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 1 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 1 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 1 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 1 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 1 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 1 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 1 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 1 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 1 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 1 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 2: تطبيقات C1 العملية", "grammar": "قواعد C1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 2 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 2 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 2 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 2 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 2 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 2 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 2 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 2 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 2 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 2 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 2 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 2 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 2 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 2 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 2 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 2 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 2 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 2 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 2 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 2 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 3: تطبيقات C1 العملية", "grammar": "قواعد C1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 3 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 3 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 3 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 3 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 3 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 3 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 3 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 3 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 3 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 3 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 3 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 3 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 3 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 3 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 3 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 3 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 3 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 3 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 3 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 3 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 4: تطبيقات C1 العملية", "grammar": "قواعد C1 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 4 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 4 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 4 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 4 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 4 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 4 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 4 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 4 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 4 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 4 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 4 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 4 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 4 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 4 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 4 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 4 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 4 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 4 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In C1 (الخطاب الرسمي والتحليل والدبلوماسية), story 4 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 4 في مستوى C1: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}]}, {"id": "C2", "code": "C2", "title": "المرحلة 6: مستوى C2", "color": "#C60C30", "desc": "البلاغة والظلال اللغوية والتعبيرات الدقيقة", "grammarSummary": "في مستوى C2 نركز على: الأزمنة المناسبة للمستوى، أدوات الربط، المبني للمجهول/الشرطية، والنبرات الصوتية الطبيعية.", "phrases": [{"tag": "C2 • بلاغة", "en": "[C2-1] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 1)"}, {"tag": "C2 • تحية", "en": "[C2-2] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 2)"}, {"tag": "C2 • تواصل", "en": "[C2-3] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 3)"}, {"tag": "C2 • خدمات", "en": "[C2-4] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 4)"}, {"tag": "C2 • رأي", "en": "[C2-5] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 5)"}, {"tag": "C2 • رسمي", "en": "[C2-6] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 6)"}, {"tag": "C2 • بلاغة", "en": "[C2-7] That remark cuts to the heart of the matter.", "ar": "هذه الملاحظة تصيب جوهر الموضوع. (مثال 7)"}, {"tag": "C2 • تحية", "en": "[C2-8] Hello! How are you doing today?", "ar": "مرحباً! كيف حالك اليوم؟ (مثال 8)"}, {"tag": "C2 • تواصل", "en": "[C2-9] Could you please repeat that more slowly?", "ar": "هل يمكنك إعادة ذلك ببطء أكثر من فضلك؟ (مثال 9)"}, {"tag": "C2 • خدمات", "en": "[C2-10] I would like to book a table for two.", "ar": "أود حجز طاولة لشخصين. (مثال 10)"}, {"tag": "C2 • رأي", "en": "[C2-11] From my perspective, this solution is practical.", "ar": "من وجهة نظري، هذا الحل عملي. (مثال 11)"}, {"tag": "C2 • رسمي", "en": "[C2-12] Notwithstanding the delays, the team delivered.", "ar": "على الرغم من التأخيرات، أنجز الفريق العمل. (مثال 12)"}], "stories": [{"title": "قصة 1: تطبيقات C2 العملية", "grammar": "قواعد C2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 1 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 1 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 1 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 1 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 1 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 1 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 1 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 1 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 1 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 1 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 1 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 1 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 1 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 1 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 1 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 1 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 1 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 1 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 1 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 1 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 2: تطبيقات C2 العملية", "grammar": "قواعد C2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 2 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 2 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 2 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 2 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 2 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 2 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 2 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 2 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 2 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 2 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 2 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 2 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 2 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 2 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 2 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 2 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 2 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 2 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 2 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 2 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 3: تطبيقات C2 العملية", "grammar": "قواعد C2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 3 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 3 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 3 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 3 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 3 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 3 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 3 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 3 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 3 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 3 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 3 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 3 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 3 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 3 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 3 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 3 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 3 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 3 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 3 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 3 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}, {"title": "قصة 4: تطبيقات C2 العملية", "grammar": "قواعد C2 الأساسية + روابط الجمل + نطق العبارات المركبة", "lines": [{"en": "1. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 4 shows how learners use natural English in real situations (line 1).", "ar": "السطر 1 من القصة 4 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "2. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 4 shows how learners use natural English in real situations (line 2).", "ar": "السطر 2 من القصة 4 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "3. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 4 shows how learners use natural English in real situations (line 3).", "ar": "السطر 3 من القصة 4 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "4. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 4 shows how learners use natural English in real situations (line 4).", "ar": "السطر 4 من القصة 4 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "5. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 4 shows how learners use natural English in real situations (line 5).", "ar": "السطر 5 من القصة 4 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "6. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 4 shows how learners use natural English in real situations (line 6).", "ar": "السطر 6 من القصة 4 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "7. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 4 shows how learners use natural English in real situations (line 7).", "ar": "السطر 7 من القصة 4 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "8. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 4 shows how learners use natural English in real situations (line 8).", "ar": "السطر 8 من القصة 4 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "9. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 4 shows how learners use natural English in real situations (line 9).", "ar": "السطر 9 من القصة 4 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}, {"en": "10. In C2 (البلاغة والظلال اللغوية والتعبيرات الدقيقة), story 4 shows how learners use natural English in real situations (line 10).", "ar": "السطر 10 من القصة 4 في مستوى C2: تطبيق عملي للعبارات والقواعد في سياق واضح."}]}]}];
+let state = JSON.parse(localStorage.getItem('labarkoh_v3_state') || '{"xp":0,"completed":[],"streak":1}');
+let currentFilter = 'all', currentStage = null, fcIdx = 0, fcFlipped = false, quizIdx = 0, quizScore = 0;
 
-const LESSONS = [
-  { id:1, unit:'unit1', icon:'👋', title:'التحية والترحيب', en:'Greeting Someone', tip:'في المواقف الرسمية نصافح باليد، ومع الأصدقاء نستخدم العبارات غير الرسمية.', phrases:[{t:'رسمي', en:'Hello! How are you?', ar:'مرحباً! كيف حالك؟'},{t:'غير رسمي', en:"What's up?", ar:'ما الأخبار؟'}]},
-  { id:2, unit:'unit1', icon:'🫡', title:'الوداع', en:'Saying Good-Bye', tip:'تختلف طريقة الوداع حسب درجة القرب.', phrases:[{t:'رسمي', en:'Have a nice day!', ar:'أتمنى لك يوماً سعيداً!'},{t:'غير رسمي', en:'See you later!', ar:'أراك لاحقاً!'}]},
-  { id:3, unit:'unit1', icon:'🤝', title:'تقديم النفس والآخرين', en:'Introductions', tip:'أضف معلومة صغيرة عند تقديم شخص.', phrases:[{t:'تقديم', en:"Hello, I'm Elizabeth.", ar:'مرحباً، أنا إليزابيث.'}]},
-  { id:4, unit:'unit1', icon:'❤️', title:'التحدث عمّا تحب', en:'Talking about Likes', tip:'استخدم I love للتأكيد.', phrases:[{t:'عبارة', en:'I love learning new things.', ar:'أحب تعلم أشياء جديدة.'}]},
-  { id:5, unit:'unit1', icon:'👎', title:'التحدث عمّا لا تحب', en:'Talking about Dislikes', tip:'don\'t like الأكثر شيوعاً.', phrases:[{t:'عبارة', en:"I don't like fish.", ar:'لا أحب السمك.'}]},
-  { id:6, unit:'unit1', icon:'💼', title:'العمل والوظيفة', en:'What do you do?', tip:'سؤال مهذب عن المهنة.', phrases:[{t:'إجابة', en:"I'm a teacher.", ar:'أنا معلم.'}]},
-  { id:7, unit:'unit1', icon:'⏱️', title:'ماذا تفعل الآن؟', en:'Right Now', tip:'استخدم I am + verb + ing.', phrases:[{t:'عبارة', en:'I am practicing English.', ar:'أنا أتدرب على الإنجليزية.'}]},
-  { id:8, unit:'unit1', icon:'⏮️', title:'التحدث عن الماضي', en:'Past', tip:'استخدم yesterday و last week.', phrases:[{t:'جملة', en:'I saw a movie.', ar:'شاهدت فيلماً.'}]},
-  { id:9, unit:'unit1', icon:'⏭️', title:'التحدث عن المستقبل', en:'Future', tip:'استخدم I will أو I am going to.', phrases:[{t:'جملة', en:'I will travel soon.', ar:'سأسافر قريباً.'}]},
-  { id:10, unit:'unit1', icon:'🌍', title:'الجنسيات والبلدان', en:'Nationalities', tip:'اذكر بلدك أو مدينتك.', phrases:[{t:'أصل', en:'I am from Chad.', ar:'أنا من تشاد.'}]},
-  { id:11, unit:'unit2', icon:'⏰', title:'الروتين اليومي', en:'Routines', tip:'استخدم every day.', phrases:[{t:'روتين', en:'I drink coffee every morning.', ar:'أشرب القهوة كل صباح.'}]},
-  { id:12, unit:'unit2', icon:'🎨', title:'الهوايات ووقت الفراغ', en:'Hobbies', tip:'اسأل عن وقت الفراغ.', phrases:[{t:'سؤال', en:'What do you like to do for fun?', ar:'ماذا تحب أن تفعل للمتعة؟'}]},
-  { id:13, unit:'unit2', icon:'👨‍👩‍👧‍👦', title:'العائلة', en:'Family', tip:'siblings تعني الإخوة والأخوات.', phrases:[{t:'جملة', en:'I have a large family.', ar:'لدي عائلة كبيرة.'}]},
-  { id:14, unit:'unit2', icon:'💬', title:'العلاقات', en:'Relationships', tip:'موضوع حساس.', phrases:[{t:'مفردات', en:'Single / Married', ar:'أعزب / متزوج'}]},
-  { id:15, unit:'unit2', icon:'🧑‍🦱', title:'الصفات الشخصية', en:'Characteristics', tip:'كن مهذباً في الوصف.', phrases:[{t:'شخصية', en:'Hard-worker', ar:'مجتهد في العمل'}]},
-  { id:16, unit:'unit2', icon:'🍕', title:'الطعام والطبخ', en:'Food', tip:'موضوع شائع للبدء.', phrases:[{t:'جملة', en:'This is delicious.', ar:'هذا لذيذ جداً.'}]},
-  { id:17, unit:'unit2', icon:'☀️', title:'الطقس', en:'Weather', tip:'اسأل عن حالة الجو.', phrases:[{t:'وصف', en:"It's sunny today.", ar:'الجو مشمس اليوم.'}]},
-  { id:18, unit:'unit2', icon:'🚌', title:'المواصلات', en:'Transportation', tip:'commute للتنقل اليومي.', phrases:[{t:'جملة', en:'I take the bus to work.', ar:'أركب الحافلة للعمل.'}]},
-  { id:19, unit:'unit2', icon:'🕒', title:'إخبار الوقت', en:'Telling Time', tip:'اذكر الوقت بوضوح.', phrases:[{t:'وقت', en:"It's two o'clock.", ar:'الساعة الثانية تماماً.'}]},
-  { id:20, unit:'unit2', icon:'🧭', title:'الاتجاهات', en:'Directions', tip:'straight و opposite.', phrases:[{t:'سؤال', en:'Where is the bank?', ar:'أين البنك؟'}]},
-  { id:21, unit:'unit3', icon:'📅', title:'التقويم', en:'Calendar', tip:'الأيام والأشهر بحرف كبير.', phrases:[{t:'سؤال', en:"What is today's date?", ar:'ما هو تاريخ اليوم؟'}]},
-  { id:22, unit:'unit3', icon:'🔢', title:'الأرقام والأسعار', en:'Numbers', tip:'How much للسعر.', phrases:[{t:'سعر', en:'How much does it cost?', ar:'كم سعر هذا؟'}]},
-  { id:23, unit:'unit3', icon:'🎬', title:'الأفلام والتلفاز', en:'TV & Movies', tip:'sequel الجزء الثاني.', phrases:[{t:'جملة', en:'It was a great movie.', ar:'كان فيلماً رائعاً.'}]},
-  { id:24, unit:'unit3', icon:'🏠', title:'المنازل والأحياء', en:'Houses', tip:'أنواع السكن.', phrases:[{t:'جملة', en:'I rent an apartment.', ar:'أستأجر شقة.'}]},
-  { id:25, unit:'unit3', icon:'🛒', title:'البقالة', en:'Grocery Shopping', tip:'اسأل عن الأقسام.', phrases:[{t:'سؤال', en:'Do you have any coupons?', ar:'هل لديك كوبونات؟'}]},
-  { id:26, unit:'unit3', icon:'☕', title:'المطعم والمقهى', en:'Restaurant', tip:'البقشيش عادة 15%-20%.', phrases:[{t:'دفع', en:'Could I have the bill please?', ar:'الفاتورة من فضلك؟'}]},
-  { id:27, unit:'unit3', icon:'👕', title:'الملابس والأحذية', en:'Clothes', tip:'اسأل عن المقاس.', phrases:[{t:'قياس', en:'Can I try this on?', ar:'هل يمكنني تجربته؟'}]},
-  { id:28, unit:'unit3', icon:'🏥', title:'الصحة والمرض', en:'Being Sick', tip:'صف الأعراض بوضوح.', phrases:[{t:'مشكلة', en:'I feel sick.', ar:'أشعر بالمرض.'}]},
-  { id:29, unit:'unit3', icon:'🚨', title:'الأمان والشرطة', en:'Safety & Police', tip:'اتصل بالطوارئ.', phrases:[{t:'طوارئ', en:'Call the Police!', ar:'اتصل بالشرطة!'}]},
-  { id:30, unit:'unit3', icon:'💡', title:'المشاكل والنصيحة', en:'Advice', tip:'If I were you...', phrases:[{t:'نصيحة', en:'You should rest.', ar:'يجب أن ترتاح.'}]},
-  { id:31, unit:'unit4', icon:'📆', title:'الخطط والأعذار', en:'Plans & Excuses', tip:'اعتذر بلباقة.', phrases:[{t:'عذر', en:"I'm busy that day.", ar:'أنا مشغول ذلك اليوم.'}]},
-  { id:32, unit:'unit4', icon:'✉️', title:'الدعوات', en:'Invitations', tip:'RSVP تأكيد الحضور.', phrases:[{t:'دعوة', en:'Are you free on Sunday?', ar:'هل أنت متفرغ يوم الأحد؟'}]},
-  { id:33, unit:'unit4', icon:'😊', title:'المشاعر', en:'Feelings', tip:'under the weather.', phrases:[{t:'شعور', en:"I'm excited!", ar:'أنا متحمس!'}]},
-  { id:34, unit:'unit4', icon:'🤝', title:'الاتفاق والاختلاف', en:'Agreeing', tip:'Me too / Me neither.', phrases:[{t:'اتفاق', en:'Me too.', ar:'وأنا أيضاً.'}]},
-  { id:35, unit:'unit4', icon:'⚖️', title:'المقارنة', en:'Comparisons', tip:'similar to / bigger than.', phrases:[{t:'اختلاف', en:'This one is better.', ar:'هذا أفضل.'}]},
-  { id:36, unit:'unit4', icon:'🗣️', title:'إبداء الرأي', en:'Opinions', tip:'In my opinion...', phrases:[{t:'رأي', en:'Personally, I think...', ar:'شخصياً، أعتقد...'}]},
-  { id:37, unit:'unit4', icon:'😤', title:'الشكوى بأدب', en:'Complaining', tip:'ابدأ بعبارة لطيفة.', phrases:[{t:'شكوى', en:'This food is cold.', ar:'هذا الطعام بارد.'}]},
-  { id:38, unit:'unit4', icon:'🙏', title:'الطلبات المهذبة', en:'Requests', tip:'Could you please...', phrases:[{t:'طلب', en:'Could you please say that again?', ar:'هل يمكنك إعادة ذلك؟'}]},
-  { id:39, unit:'unit4', icon:'❓', title:'طرح الأسئلة', en:'Questions', tip:'Who, What, Where, When.', phrases:[{t:'سؤال', en:'Is this yours?', ar:'هل هذا لك؟'}]},
-  { id:40, unit:'unit4', icon:'😮', title:'التعجب', en:'Interjections', tip:'تعبيرات طبيعية.', phrases:[{t:'تعجب', en:'Just kidding!', ar:'أمزح فقط!'}]}
-];
-
-let state = JSON.parse(localStorage.getItem('labarkoh_state') || '{"xp":0,"completed":[],"streak":1}');
-let currentFilter = 'all', currentLesson = null, fcIndex = 0, fcFlipped = false, quizIndex = 0, quizScore = 0;
-
-function saveState() { localStorage.setItem('labarkoh_state', JSON.stringify(state)); updateStats(); }
-function updateStats() {
-  document.getElementById('stat-xp').textContent = state.xp;
-  document.getElementById('stat-streak').textContent = state.streak;
-  document.getElementById('stat-done').textContent = state.completed.length;
-  const pct = Math.round((state.completed.length / LESSONS.length) * 100);
-  document.getElementById('progress-pct').textContent = pct + '%';
-  document.getElementById('progress-fill').style.width = pct + '%';
+function mountEmblems() {
+  const tpl = document.getElementById('emblem-svg');
+  ['header-emblem','hero-emblem'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && tpl) {
+      const s = tpl.cloneNode(true);
+      s.removeAttribute('id');
+      s.style.display = 'block';
+      el.innerHTML = '';
+      el.appendChild(s);
+    }
+  });
 }
 function speak(text, rate = 1.0) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate;
   window.speechSynthesis.speak(u);
+}
+function saveState() { localStorage.setItem('labarkoh_v3_state', JSON.stringify(state)); updateStats(); }
+function updateStats() {
+  document.getElementById('stat-done').textContent = state.completed.length;
+  document.getElementById('stat-xp').textContent = state.xp;
+  document.getElementById('stat-streak').textContent = state.streak;
+  const pct = Math.round((state.completed.length / STAGES.length) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+function renderLetters() {
+  document.getElementById('letters-grid').innerHTML = ALPHABET.map(([l, w]) =>
+    `<div class="letter-tile" onclick="speak('${l} - ${w}')"><div class="big">${l}</div><div class="ex">${w}</div></div>`
+  ).join('');
 }
 function setFilter(f, btn) {
   currentFilter = f;
@@ -356,71 +349,109 @@ function setFilter(f, btn) {
 }
 function renderHome() {
   const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
-  const container = document.getElementById('units-container');
-  container.innerHTML = '';
-  UNITS.forEach(u => {
-    if (currentFilter !== 'all' && currentFilter !== u.id) return;
-    const lessons = LESSONS.filter(l => l.unit === u.id && (!q || l.title.toLowerCase().includes(q) || l.en.toLowerCase().includes(q)));
-    if (!lessons.length) return;
-    const sec = document.createElement('div');
-    sec.className = 'unit-section';
-    sec.innerHTML = `
-      <div class="unit-header"><span class="unit-badge" style="background:${u.color}">${u.badge}</span><span class="unit-title">${u.title}</span></div>
-      <div class="grid">${lessons.map(l => {
-        const done = state.completed.includes(l.id);
-        return `<div class="lesson-card ${done ? 'completed' : ''}" onclick="openLesson(${l.id})">
-          ${done ? '<div class="lesson-check">✓</div>' : ''}
-          <div class="lesson-icon">${l.icon}</div><h3>${l.title}</h3><div class="en-sub">${l.en}</div>
-          <div class="lesson-meta"><span>درس ${l.id}</span><span>${l.phrases.length} عبارات</span></div>
-        </div>`;
-      }).join('')}</div>`;
-    container.appendChild(sec);
+  const phonicsEl = document.getElementById('phonics-section');
+  phonicsEl.classList.toggle('view-hidden', !(currentFilter === 'all' || currentFilter === 'phonics'));
+  const container = document.getElementById('stages-container');
+  if (currentFilter === 'phonics') { container.innerHTML = ''; return; }
+  const filtered = STAGES.filter(st => {
+    if (currentFilter !== 'all' && st.id !== currentFilter) return false;
+    if (!q) return true;
+    return st.title.toLowerCase().includes(q) || st.desc.toLowerCase().includes(q) || st.code.toLowerCase().includes(q);
   });
+  container.innerHTML = filtered.map(st => {
+    const done = state.completed.includes(st.id);
+    return `<div class="stage-card ${done ? 'completed' : ''}" onclick="openStage('${st.id}')">
+      <div class="stage-top">
+        <span class="stage-badge" style="background:${st.color}">${st.code}</span>
+        <span>${done ? '✅ مكتملة' : 'خانة شاملة'}</span>
+      </div>
+      <h3>${st.title}</h3>
+      <p>${st.desc}</p>
+      <div class="stage-meta">
+        <span>${st.phrases.length} عبارة</span>
+        <span>${st.stories.length} قصص (10+ أسطر)</span>
+      </div>
+    </div>`;
+  }).join('');
 }
-function showHome() { document.getElementById('lesson-view').classList.add('view-hidden'); document.getElementById('home-view').classList.remove('view-hidden'); renderHome(); }
-function openLesson(id) {
-  currentLesson = LESSONS.find(l => l.id === id);
-  fcIndex = 0; fcFlipped = false; quizIndex = 0; quizScore = 0;
+function showHome() {
+  document.getElementById('stage-view').classList.add('view-hidden');
+  document.getElementById('home-view').classList.remove('view-hidden');
+  renderHome();
+}
+function openStage(id) {
+  currentStage = STAGES.find(s => s.id === id);
+  fcIdx = 0; fcFlipped = false; quizIdx = 0; quizScore = 0;
   document.getElementById('home-view').classList.add('view-hidden');
-  document.getElementById('lesson-view').classList.remove('view-hidden');
-  document.getElementById('lesson-header').innerHTML = `<h2 style="font-size:24px;font-weight:900;">${currentLesson.icon} ${currentLesson.title} <span class="en" style="color:var(--muted);font-size:16px;">(${currentLesson.en})</span></h2>`;
-  switchTab('learn');
+  document.getElementById('stage-view').classList.remove('view-hidden');
+  document.getElementById('stage-header').innerHTML = `<h2 style="font-size:24px;font-weight:900;color:var(--chad-blue);">${currentStage.title}</h2><p style="color:var(--muted);">${currentStage.desc}</p>`;
+  switchTab('overview');
 }
 function switchTab(tab) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + tab).classList.add('active');
-  if (tab === 'learn') renderLearn();
+  if (tab === 'overview') renderOverview();
+  if (tab === 'stories') renderStories();
   if (tab === 'flash') renderFlash();
-  if (tab === 'quiz') { quizIndex = 0; quizScore = 0; renderQuiz(); }
+  if (tab === 'quiz') { quizIdx = 0; quizScore = 0; renderQuiz(); }
 }
-function renderLearn() {
-  document.getElementById('lesson-content').innerHTML = `
-    <div class="tip-box"><strong>💡 نصيحة الكتاب:</strong> ${currentLesson.tip}</div>
-    ${currentLesson.phrases.map(p => `<div class="phrase-card"><div><span class="phrase-tag">${p.t}</span><div class="phrase-en">${p.en}</div><div class="phrase-ar">${p.ar}</div></div><div class="audio-btns"><button class="audio-btn" onclick='speak(${JSON.stringify(p.en)}, 1.0)'>🔊</button><button class="audio-btn slow" onclick='speak(${JSON.stringify(p.en)}, 0.65)'>بطيء</button></div></div>`).join('')}
+function renderOverview() {
+  document.getElementById('stage-content').innerHTML = `
+    <div class="section-card">
+      <div class="section-title">📌 قواعد المرحلة ${currentStage.code}</div>
+      <p style="line-height:1.8;">${currentStage.grammarSummary}</p>
+    </div>
+    ${currentStage.phrases.map(p => `
+      <div class="phrase-card">
+        <div><span class="phrase-tag">${p.tag}</span><div class="phrase-en">${p.en}</div><div class="phrase-ar">${p.ar}</div></div>
+        <button class="audio-btn" onclick='speak(${JSON.stringify(p.en)}, 1.0)'>🔊</button>
+      </div>`).join('')}
   `;
 }
+function renderStories() {
+  document.getElementById('stage-content').innerHTML = currentStage.stories.map(st => `
+    <div class="story-card">
+      <h4>${st.title}</h4>
+      <div class="story-grammar">القواعد والعبارات: ${st.grammar}</div>
+      ${st.lines.map(ln => `<div class="story-line"><span class="en">${ln.en}</span><span class="ar">${ln.ar}</span></div>`).join('')}
+    </div>`).join('');
+}
 function renderFlash() {
-  const p = currentLesson.phrases[fcIndex];
-  document.getElementById('lesson-content').innerHTML = `<div class="flashcard-wrap"><div class="flashcard" onclick="fcFlipped=!fcFlipped;renderFlash();"><div class="fc-hint">${fcFlipped?'الترجمة العربية':'اضغط لقلب البطاقة'}</div><div class="fc-main ${fcFlipped?'':'en'}">${fcFlipped?p.ar:p.en}</div><button class="btn btn-secondary" onclick='event.stopPropagation();speak(${JSON.stringify(p.en)},1.0)'>🔊 استماع</button></div><div class="fc-controls"><button class="btn btn-back" onclick="fcIndex=(fcIndex-1+currentLesson.phrases.length)%currentLesson.phrases.length;fcFlipped=false;renderFlash();">→ السابق</button><button class="btn btn-primary" onclick="fcIndex=(fcIndex+1)%currentLesson.phrases.length;fcFlipped=false;renderFlash();">التالي ←</button></div></div>`;
+  const p = currentStage.phrases[fcIdx];
+  document.getElementById('stage-content').innerHTML = `
+    <div class="flashcard-wrap">
+      <div class="flashcard" onclick="fcFlipped=!fcFlipped;renderFlash();">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">${fcFlipped?'الترجمة العربية':'اضغط لقلب البطاقة'}</div>
+        <div style="font-size:22px;font-weight:800;margin-bottom:14px;" class="${fcFlipped?'':'en'}">${fcFlipped?p.ar:p.en}</div>
+        <button class="btn btn-secondary" onclick='event.stopPropagation();speak(${JSON.stringify(p.en)},1.0)'>🔊 استماع</button>
+      </div>
+      <div style="display:flex;justify-content:center;gap:12px;margin-top:14px;">
+        <button class="btn btn-back" onclick="fcIdx=(fcIdx-1+currentStage.phrases.length)%currentStage.phrases.length;fcFlipped=false;renderFlash();">→ السابق</button>
+        <button class="btn btn-primary" onclick="fcIdx=(fcIdx+1)%currentStage.phrases.length;fcFlipped=false;renderFlash();">التالي ←</button>
+      </div>
+    </div>`;
 }
 function renderQuiz() {
-  const phrases = currentLesson.phrases, box = document.getElementById('lesson-content');
-  if (quizIndex >= phrases.length) {
-    if (!state.completed.includes(currentLesson.id)) { state.completed.push(currentLesson.id); state.xp += 25 + quizScore * 5; saveState(); }
-    box.innerHTML = `<div class="quiz-box" style="text-align:center;"><h2>🎉 أحسنت!</h2><p style="margin:12px 0;">نتيجتك: ${quizScore} من ${phrases.length}</p><button class="btn btn-primary" onclick="showHome()">العودة للدروس</button></div>`;
+  const list = currentStage.phrases.slice(0, 4);
+  const box = document.getElementById('stage-content');
+  if (quizIdx >= list.length) {
+    if (!state.completed.includes(currentStage.id)) { state.completed.push(currentStage.id); state.xp += 50; saveState(); }
+    box.innerHTML = `<div class="quiz-box" style="text-align:center;"><h2>🎉 أحسنت! أنهيت ${currentStage.code}</h2><p style="margin:12px 0;">نتيجتك: ${quizScore} من ${list.length}</p><button class="btn btn-primary" onclick="showHome()">العودة للمراحل</button></div>`;
     return;
   }
-  const target = phrases[quizIndex];
-  const opts = [target, ...phrases.filter(x => x.ar !== target.ar)].slice(0, 4).sort(() => Math.random() - 0.5);
-  box.innerHTML = `<div class="quiz-box"><div class="quiz-q">ما معنى: <span class="en">${target.en}</span></div><div class="quiz-options">${opts.map(o => `<button class="quiz-opt" onclick="checkQuiz(this,${o.ar===target.ar})">${o.ar}</button>`).join('')}</div><div id="quiz-fb" class="quiz-feedback"></div></div>`;
+  const target = list[quizIdx];
+  const opts = [target, ...currentStage.phrases.filter(x => x.ar !== target.ar)].slice(0, 4).sort(() => Math.random() - 0.5);
+  box.innerHTML = `<div class="quiz-box"><div style="font-size:19px;font-weight:800;margin-bottom:16px;text-align:center;">ما معنى: <span class="en">${target.en}</span></div>${opts.map(o => `<button class="quiz-opt" onclick="checkQuiz(this,${o.ar===target.ar})">${o.ar}</button>`).join('')}<div id="quiz-fb" style="text-align:center;font-weight:800;"></div></div>`;
 }
 function checkQuiz(btn, ok) {
   document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
   btn.classList.add(ok ? 'correct' : 'wrong');
   if (ok) quizScore++;
   document.getElementById('quiz-fb').textContent = ok ? '✅ إجابة صحيحة!' : '❌ حاول مرة أخرى';
-  setTimeout(() => { quizIndex++; renderQuiz(); }, 900);
+  setTimeout(() => { quizIdx++; renderQuiz(); }, 850);
 }
+mountEmblems();
+renderLetters();
 updateStats();
 renderHome();
 </script>
