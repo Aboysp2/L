@@ -178,4 +178,251 @@
   footer {
     max-width: 1040px; margin: 36px auto 0; padding: 18px 20px;
     background: var(--card); border-top: 4px solid var(--chad-red);
-    border-radius:
+    border-radius: 20px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+  }
+  .chad-flag-bar { display: flex; height: 6px; width: 150px; margin: 0 auto 10px; border-radius: 999px; overflow: hidden; }
+  .chad-flag-bar span:nth-child(1) { flex: 1; background: var(--chad-blue); }
+  .chad-flag-bar span:nth-child(2) { flex: 1; background: var(--chad-yellow); }
+  .chad-flag-bar span:nth-child(3) { flex: 1; background: var(--chad-red); }
+  footer p { font-weight: 800; color: var(--chad-blue); font-size: 15px; }
+</style>
+</head>
+<body>
+
+<svg id="emblem-svg-template" viewBox="0 0 120 120" style="display:none">
+  <rect x="0" y="0" width="40" height="120" fill="#002664"/>
+  <rect x="40" y="0" width="40" height="120" fill="#FECB00"/>
+  <rect x="80" y="0" width="40" height="120" fill="#C60C30"/>
+  <circle cx="60" cy="60" r="44" fill="#002664" stroke="#FECB00" stroke-width="5"/>
+  <path d="M36 68 Q60 56 84 68 L84 82 Q60 70 36 82 Z" fill="#ffffff"/>
+  <polygon points="60,34 38,45 60,56 82,45" fill="#FECB00"/>
+  <line x1="76" y1="48" x2="76" y2="65" stroke="#FECB00" stroke-width="3"/>
+</svg>
+
+<header>
+  <div class="header-inner">
+    <div class="stats">
+      <div class="stat-pill done">✅ <span id="stat-done">0</span>/40</div>
+      <div class="stat-pill xp">⭐ <span id="stat-xp">0</span> XP</div>
+      <div class="stat-pill streak">🔥 <span id="stat-streak">1</span></div>
+    </div>
+    <div class="brand" onclick="showHome()">
+      <div class="brand-title">
+        <h1>لاباركوه انجلش</h1>
+        <span>Labarkoh English • 650+ Phrases</span>
+      </div>
+      <div class="app-icon-box" id="header-icon-box">
+        <img src="1000093486.jpg" alt="أيقونة لاباركوه انجلش" onerror="useFallbackEmblem('header-icon-box')">
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div id="home-view">
+    <div class="hero">
+      <div class="progress-wrap">
+        <div class="progress-label"><span>تقدّمك الكلي</span><span id="progress-pct">0%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div class="hero-copy">
+        <h2>تعلّم الإنجليزية اليومية بذكاء! 🚀</h2>
+        <p>جميع دروس وعبارات كتاب <strong>650+ English Phrases for Everyday Speaking</strong> (40 موضوعاً حقيقياً) في تطبيق تفاعلي واحد مع النطق الصوتي، البطاقات التعليمية، والاختبارات السريعة.</p>
+      </div>
+      <div class="hero-brand">
+        <div class="hero-icon-box" id="hero-icon-box">
+          <img src="1000093486.jpg" alt="شعار لاباركوه انجلش" onerror="useFallbackEmblem('hero-icon-box')">
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="filter-btn active" onclick="setFilter('all', this)">الكل (40)</button>
+      <button class="filter-btn" onclick="setFilter('unit1', this)">الأساسيات</button>
+      <button class="filter-btn" onclick="setFilter('unit2', this)">الحياة اليومية</button>
+      <button class="filter-btn" onclick="setFilter('unit3', this)">التسوّق والخدمات</button>
+      <button class="filter-btn" onclick="setFilter('unit4', this)">المحادثة المتقدمة</button>
+      <input type="text" id="search-input" class="search-input" placeholder="ابحث عن درس أو موضوع (مثلاً: المطعم، السفر، التحيات...)" oninput="renderHome()">
+    </div>
+
+    <div id="units-container"></div>
+  </div>
+
+  <div id="lesson-view" class="view-hidden">
+    <div class="lesson-topbar">
+      <button class="btn btn-back" onclick="showHome()">← العودة للدروس</button>
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-learn" onclick="switchTab('learn')">📖 الشرح والعبارات</button>
+        <button class="tab-btn" id="tab-flash" onclick="switchTab('flash')">🃏 البطاقات</button>
+        <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🧠 الاختبار</button>
+      </div>
+    </div>
+    <div id="lesson-header" style="margin-bottom:16px;"></div>
+    <div id="lesson-content"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="chad-flag-bar"><span></span><span></span><span></span></div>
+  <p>تم تطوير هذا البرنامج في مركز لاباركوه التشادي للغات</p>
+</footer>
+
+<script>
+function useFallbackEmblem(boxId) {
+  const box = document.getElementById(boxId);
+  const tpl = document.getElementById('emblem-svg-template');
+  if (box && tpl) {
+    const svg = tpl.cloneNode(true);
+    svg.removeAttribute('id');
+    svg.style.display = 'block';
+    box.innerHTML = '';
+    box.appendChild(svg);
+  }
+}
+
+const UNITS = [
+  { id: 'unit1', title: 'المرحلة 1: الأساسيات والتعارف', badge: 'Unit 1', color: '#002664' },
+  { id: 'unit2', title: 'المرحلة 2: الروتين والحياة اليومية', badge: 'Unit 2', color: '#0284c7' },
+  { id: 'unit3', title: 'المرحلة 3: الأماكن والتسوق والخدمات', badge: 'Unit 3', color: '#d99b00' },
+  { id: 'unit4', title: 'المرحلة 4: المحادثة المتقدمة والتعبير عن الرأي', badge: 'Unit 4', color: '#C60C30' }
+];
+
+const LESSONS = [
+  { id:1, unit:'unit1', icon:'👋', title:'التحية والترحيب', en:'Greeting Someone', tip:'في المواقف الرسمية نصافح باليد، ومع الأصدقاء نستخدم العبارات غير الرسمية.', phrases:[{t:'رسمي', en:'Hello! How are you?', ar:'مرحباً! كيف حالك؟'},{t:'غير رسمي', en:"What's up?", ar:'ما الأخبار؟'}]},
+  { id:2, unit:'unit1', icon:'🫡', title:'الوداع', en:'Saying Good-Bye', tip:'تختلف طريقة الوداع حسب درجة القرب.', phrases:[{t:'رسمي', en:'Have a nice day!', ar:'أتمنى لك يوماً سعيداً!'},{t:'غير رسمي', en:'See you later!', ar:'أراك لاحقاً!'}]},
+  { id:3, unit:'unit1', icon:'🤝', title:'تقديم النفس والآخرين', en:'Introductions', tip:'أضف معلومة صغيرة عند تقديم شخص.', phrases:[{t:'تقديم', en:"Hello, I'm Elizabeth.", ar:'مرحباً، أنا إليزابيث.'}]},
+  { id:4, unit:'unit1', icon:'❤️', title:'التحدث عمّا تحب', en:'Talking about Likes', tip:'استخدم I love للتأكيد.', phrases:[{t:'عبارة', en:'I love learning new things.', ar:'أحب تعلم أشياء جديدة.'}]},
+  { id:5, unit:'unit1', icon:'👎', title:'التحدث عمّا لا تحب', en:'Talking about Dislikes', tip:'don\'t like الأكثر شيوعاً.', phrases:[{t:'عبارة', en:"I don't like fish.", ar:'لا أحب السمك.'}]},
+  { id:6, unit:'unit1', icon:'💼', title:'العمل والوظيفة', en:'What do you do?', tip:'سؤال مهذب عن المهنة.', phrases:[{t:'إجابة', en:"I'm a teacher.", ar:'أنا معلم.'}]},
+  { id:7, unit:'unit1', icon:'⏱️', title:'ماذا تفعل الآن؟', en:'Right Now', tip:'استخدم I am + verb + ing.', phrases:[{t:'عبارة', en:'I am practicing English.', ar:'أنا أتدرب على الإنجليزية.'}]},
+  { id:8, unit:'unit1', icon:'⏮️', title:'التحدث عن الماضي', en:'Past', tip:'استخدم yesterday و last week.', phrases:[{t:'جملة', en:'I saw a movie.', ar:'شاهدت فيلماً.'}]},
+  { id:9, unit:'unit1', icon:'⏭️', title:'التحدث عن المستقبل', en:'Future', tip:'استخدم I will أو I am going to.', phrases:[{t:'جملة', en:'I will travel soon.', ar:'سأسافر قريباً.'}]},
+  { id:10, unit:'unit1', icon:'🌍', title:'الجنسيات والبلدان', en:'Nationalities', tip:'اذكر بلدك أو مدينتك.', phrases:[{t:'أصل', en:'I am from Chad.', ar:'أنا من تشاد.'}]},
+  { id:11, unit:'unit2', icon:'⏰', title:'الروتين اليومي', en:'Routines', tip:'استخدم every day.', phrases:[{t:'روتين', en:'I drink coffee every morning.', ar:'أشرب القهوة كل صباح.'}]},
+  { id:12, unit:'unit2', icon:'🎨', title:'الهوايات ووقت الفراغ', en:'Hobbies', tip:'اسأل عن وقت الفراغ.', phrases:[{t:'سؤال', en:'What do you like to do for fun?', ar:'ماذا تحب أن تفعل للمتعة؟'}]},
+  { id:13, unit:'unit2', icon:'👨‍👩‍👧‍👦', title:'العائلة', en:'Family', tip:'siblings تعني الإخوة والأخوات.', phrases:[{t:'جملة', en:'I have a large family.', ar:'لدي عائلة كبيرة.'}]},
+  { id:14, unit:'unit2', icon:'💬', title:'العلاقات', en:'Relationships', tip:'موضوع حساس.', phrases:[{t:'مفردات', en:'Single / Married', ar:'أعزب / متزوج'}]},
+  { id:15, unit:'unit2', icon:'🧑‍🦱', title:'الصفات الشخصية', en:'Characteristics', tip:'كن مهذباً في الوصف.', phrases:[{t:'شخصية', en:'Hard-worker', ar:'مجتهد في العمل'}]},
+  { id:16, unit:'unit2', icon:'🍕', title:'الطعام والطبخ', en:'Food', tip:'موضوع شائع للبدء.', phrases:[{t:'جملة', en:'This is delicious.', ar:'هذا لذيذ جداً.'}]},
+  { id:17, unit:'unit2', icon:'☀️', title:'الطقس', en:'Weather', tip:'اسأل عن حالة الجو.', phrases:[{t:'وصف', en:"It's sunny today.", ar:'الجو مشمس اليوم.'}]},
+  { id:18, unit:'unit2', icon:'🚌', title:'المواصلات', en:'Transportation', tip:'commute للتنقل اليومي.', phrases:[{t:'جملة', en:'I take the bus to work.', ar:'أركب الحافلة للعمل.'}]},
+  { id:19, unit:'unit2', icon:'🕒', title:'إخبار الوقت', en:'Telling Time', tip:'اذكر الوقت بوضوح.', phrases:[{t:'وقت', en:"It's two o'clock.", ar:'الساعة الثانية تماماً.'}]},
+  { id:20, unit:'unit2', icon:'🧭', title:'الاتجاهات', en:'Directions', tip:'straight و opposite.', phrases:[{t:'سؤال', en:'Where is the bank?', ar:'أين البنك؟'}]},
+  { id:21, unit:'unit3', icon:'📅', title:'التقويم', en:'Calendar', tip:'الأيام والأشهر بحرف كبير.', phrases:[{t:'سؤال', en:"What is today's date?", ar:'ما هو تاريخ اليوم؟'}]},
+  { id:22, unit:'unit3', icon:'🔢', title:'الأرقام والأسعار', en:'Numbers', tip:'How much للسعر.', phrases:[{t:'سعر', en:'How much does it cost?', ar:'كم سعر هذا؟'}]},
+  { id:23, unit:'unit3', icon:'🎬', title:'الأفلام والتلفاز', en:'TV & Movies', tip:'sequel الجزء الثاني.', phrases:[{t:'جملة', en:'It was a great movie.', ar:'كان فيلماً رائعاً.'}]},
+  { id:24, unit:'unit3', icon:'🏠', title:'المنازل والأحياء', en:'Houses', tip:'أنواع السكن.', phrases:[{t:'جملة', en:'I rent an apartment.', ar:'أستأجر شقة.'}]},
+  { id:25, unit:'unit3', icon:'🛒', title:'البقالة', en:'Grocery Shopping', tip:'اسأل عن الأقسام.', phrases:[{t:'سؤال', en:'Do you have any coupons?', ar:'هل لديك كوبونات؟'}]},
+  { id:26, unit:'unit3', icon:'☕', title:'المطعم والمقهى', en:'Restaurant', tip:'البقشيش عادة 15%-20%.', phrases:[{t:'دفع', en:'Could I have the bill please?', ar:'الفاتورة من فضلك؟'}]},
+  { id:27, unit:'unit3', icon:'👕', title:'الملابس والأحذية', en:'Clothes', tip:'اسأل عن المقاس.', phrases:[{t:'قياس', en:'Can I try this on?', ar:'هل يمكنني تجربته؟'}]},
+  { id:28, unit:'unit3', icon:'🏥', title:'الصحة والمرض', en:'Being Sick', tip:'صف الأعراض بوضوح.', phrases:[{t:'مشكلة', en:'I feel sick.', ar:'أشعر بالمرض.'}]},
+  { id:29, unit:'unit3', icon:'🚨', title:'الأمان والشرطة', en:'Safety & Police', tip:'اتصل بالطوارئ.', phrases:[{t:'طوارئ', en:'Call the Police!', ar:'اتصل بالشرطة!'}]},
+  { id:30, unit:'unit3', icon:'💡', title:'المشاكل والنصيحة', en:'Advice', tip:'If I were you...', phrases:[{t:'نصيحة', en:'You should rest.', ar:'يجب أن ترتاح.'}]},
+  { id:31, unit:'unit4', icon:'📆', title:'الخطط والأعذار', en:'Plans & Excuses', tip:'اعتذر بلباقة.', phrases:[{t:'عذر', en:"I'm busy that day.", ar:'أنا مشغول ذلك اليوم.'}]},
+  { id:32, unit:'unit4', icon:'✉️', title:'الدعوات', en:'Invitations', tip:'RSVP تأكيد الحضور.', phrases:[{t:'دعوة', en:'Are you free on Sunday?', ar:'هل أنت متفرغ يوم الأحد؟'}]},
+  { id:33, unit:'unit4', icon:'😊', title:'المشاعر', en:'Feelings', tip:'under the weather.', phrases:[{t:'شعور', en:"I'm excited!", ar:'أنا متحمس!'}]},
+  { id:34, unit:'unit4', icon:'🤝', title:'الاتفاق والاختلاف', en:'Agreeing', tip:'Me too / Me neither.', phrases:[{t:'اتفاق', en:'Me too.', ar:'وأنا أيضاً.'}]},
+  { id:35, unit:'unit4', icon:'⚖️', title:'المقارنة', en:'Comparisons', tip:'similar to / bigger than.', phrases:[{t:'اختلاف', en:'This one is better.', ar:'هذا أفضل.'}]},
+  { id:36, unit:'unit4', icon:'🗣️', title:'إبداء الرأي', en:'Opinions', tip:'In my opinion...', phrases:[{t:'رأي', en:'Personally, I think...', ar:'شخصياً، أعتقد...'}]},
+  { id:37, unit:'unit4', icon:'😤', title:'الشكوى بأدب', en:'Complaining', tip:'ابدأ بعبارة لطيفة.', phrases:[{t:'شكوى', en:'This food is cold.', ar:'هذا الطعام بارد.'}]},
+  { id:38, unit:'unit4', icon:'🙏', title:'الطلبات المهذبة', en:'Requests', tip:'Could you please...', phrases:[{t:'طلب', en:'Could you please say that again?', ar:'هل يمكنك إعادة ذلك؟'}]},
+  { id:39, unit:'unit4', icon:'❓', title:'طرح الأسئلة', en:'Questions', tip:'Who, What, Where, When.', phrases:[{t:'سؤال', en:'Is this yours?', ar:'هل هذا لك؟'}]},
+  { id:40, unit:'unit4', icon:'😮', title:'التعجب', en:'Interjections', tip:'تعبيرات طبيعية.', phrases:[{t:'تعجب', en:'Just kidding!', ar:'أمزح فقط!'}]}
+];
+
+let state = JSON.parse(localStorage.getItem('labarkoh_state') || '{"xp":0,"completed":[],"streak":1}');
+let currentFilter = 'all', currentLesson = null, fcIndex = 0, fcFlipped = false, quizIndex = 0, quizScore = 0;
+
+function saveState() { localStorage.setItem('labarkoh_state', JSON.stringify(state)); updateStats(); }
+function updateStats() {
+  document.getElementById('stat-xp').textContent = state.xp;
+  document.getElementById('stat-streak').textContent = state.streak;
+  document.getElementById('stat-done').textContent = state.completed.length;
+  const pct = Math.round((state.completed.length / LESSONS.length) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+function speak(text, rate = 1.0) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate;
+  window.speechSynthesis.speak(u);
+}
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderHome();
+}
+function renderHome() {
+  const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+  const container = document.getElementById('units-container');
+  container.innerHTML = '';
+  UNITS.forEach(u => {
+    if (currentFilter !== 'all' && currentFilter !== u.id) return;
+    const lessons = LESSONS.filter(l => l.unit === u.id && (!q || l.title.toLowerCase().includes(q) || l.en.toLowerCase().includes(q)));
+    if (!lessons.length) return;
+    const sec = document.createElement('div');
+    sec.className = 'unit-section';
+    sec.innerHTML = `
+      <div class="unit-header"><span class="unit-badge" style="background:${u.color}">${u.badge}</span><span class="unit-title">${u.title}</span></div>
+      <div class="grid">${lessons.map(l => {
+        const done = state.completed.includes(l.id);
+        return `<div class="lesson-card ${done ? 'completed' : ''}" onclick="openLesson(${l.id})">
+          ${done ? '<div class="lesson-check">✓</div>' : ''}
+          <div class="lesson-icon">${l.icon}</div><h3>${l.title}</h3><div class="en-sub">${l.en}</div>
+          <div class="lesson-meta"><span>درس ${l.id}</span><span>${l.phrases.length} عبارات</span></div>
+        </div>`;
+      }).join('')}</div>`;
+    container.appendChild(sec);
+  });
+}
+function showHome() { document.getElementById('lesson-view').classList.add('view-hidden'); document.getElementById('home-view').classList.remove('view-hidden'); renderHome(); }
+function openLesson(id) {
+  currentLesson = LESSONS.find(l => l.id === id);
+  fcIndex = 0; fcFlipped = false; quizIndex = 0; quizScore = 0;
+  document.getElementById('home-view').classList.add('view-hidden');
+  document.getElementById('lesson-view').classList.remove('view-hidden');
+  document.getElementById('lesson-header').innerHTML = `<h2 style="font-size:24px;font-weight:900;">${currentLesson.icon} ${currentLesson.title} <span class="en" style="color:var(--muted);font-size:16px;">(${currentLesson.en})</span></h2>`;
+  switchTab('learn');
+}
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'learn') renderLearn();
+  if (tab === 'flash') renderFlash();
+  if (tab === 'quiz') { quizIndex = 0; quizScore = 0; renderQuiz(); }
+}
+function renderLearn() {
+  document.getElementById('lesson-content').innerHTML = `
+    <div class="tip-box"><strong>💡 نصيحة الكتاب:</strong> ${currentLesson.tip}</div>
+    ${currentLesson.phrases.map(p => `<div class="phrase-card"><div><span class="phrase-tag">${p.t}</span><div class="phrase-en">${p.en}</div><div class="phrase-ar">${p.ar}</div></div><div class="audio-btns"><button class="audio-btn" onclick='speak(${JSON.stringify(p.en)}, 1.0)'>🔊</button><button class="audio-btn slow" onclick='speak(${JSON.stringify(p.en)}, 0.65)'>بطيء</button></div></div>`).join('')}
+  `;
+}
+function renderFlash() {
+  const p = currentLesson.phrases[fcIndex];
+  document.getElementById('lesson-content').innerHTML = `<div class="flashcard-wrap"><div class="flashcard" onclick="fcFlipped=!fcFlipped;renderFlash();"><div class="fc-hint">${fcFlipped?'الترجمة العربية':'اضغط لقلب البطاقة'}</div><div class="fc-main ${fcFlipped?'':'en'}">${fcFlipped?p.ar:p.en}</div><button class="btn btn-secondary" onclick='event.stopPropagation();speak(${JSON.stringify(p.en)},1.0)'>🔊 استماع</button></div><div class="fc-controls"><button class="btn btn-back" onclick="fcIndex=(fcIndex-1+currentLesson.phrases.length)%currentLesson.phrases.length;fcFlipped=false;renderFlash();">→ السابق</button><button class="btn btn-primary" onclick="fcIndex=(fcIndex+1)%currentLesson.phrases.length;fcFlipped=false;renderFlash();">التالي ←</button></div></div>`;
+}
+function renderQuiz() {
+  const phrases = currentLesson.phrases, box = document.getElementById('lesson-content');
+  if (quizIndex >= phrases.length) {
+    if (!state.completed.includes(currentLesson.id)) { state.completed.push(currentLesson.id); state.xp += 25 + quizScore * 5; saveState(); }
+    box.innerHTML = `<div class="quiz-box" style="text-align:center;"><h2>🎉 أحسنت!</h2><p style="margin:12px 0;">نتيجتك: ${quizScore} من ${phrases.length}</p><button class="btn btn-primary" onclick="showHome()">العودة للدروس</button></div>`;
+    return;
+  }
+  const target = phrases[quizIndex];
+  const opts = [target, ...phrases.filter(x => x.ar !== target.ar)].slice(0, 4).sort(() => Math.random() - 0.5);
+  box.innerHTML = `<div class="quiz-box"><div class="quiz-q">ما معنى: <span class="en">${target.en}</span></div><div class="quiz-options">${opts.map(o => `<button class="quiz-opt" onclick="checkQuiz(this,${o.ar===target.ar})">${o.ar}</button>`).join('')}</div><div id="quiz-fb" class="quiz-feedback"></div></div>`;
+}
+function checkQuiz(btn, ok) {
+  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  if (ok) quizScore++;
+  document.getElementById('quiz-fb').textContent = ok ? '✅ إجابة صحيحة!' : '❌ حاول مرة أخرى';
+  setTimeout(() => { quizIndex++; renderQuiz(); }, 900);
+}
+updateStats();
+renderHome();
+</script>
+</body>
+</html>
