@@ -87,7 +87,15 @@
     background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
     padding: 20px; margin-bottom: 24px;
   }
-  .section-title { font-size: 19px; font-weight: 900; color: var(--chad-blue); margin-bottom: 14px; }
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .section-title { font-size: 19px; font-weight: 900; color: var(--chad-blue); margin-bottom: 0; }
+  .audio-status {
+    font-size: 12px; font-weight: 800; color: #0369a1; background: #f0f9ff;
+    border: 1px solid #bae6fd; border-radius: 999px; padding: 5px 12px; margin-bottom: 14px; display: none;
+  }
   .letters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 10px; margin-bottom: 18px; }
   .letter-tile {
     background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px;
@@ -145,7 +153,6 @@
   .phrase-ar { font-size: 14px; color: #334155; font-weight: 700; }
   .audio-btn { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid #bae6fd; background: #f0f9ff; color: #0369a1; font-size: 17px; cursor: pointer; flex-shrink: 0; }
 
-  /* تنسيق القصص بأسلوب خطاب شاكيرا (Shadowing Practice) */
   .story-card {
     background: #fcfbf8; border: 1.5px solid #e6dfd3; border-radius: 22px;
     padding: 20px; margin-bottom: 20px; box-shadow: 0 6px 18px rgba(15,23,42,0.04);
@@ -243,7 +250,7 @@
     <div class="hero">
       <div>
         <h2>من الحروف إلى الاحتراف 🚀</h2>
-        <p>قسم متكامل للحروف وقواعد النطق من <span class="hero-brand">مركز لاباركوه للغات</span>، يليه <strong>6 مراحل</strong>؛ كل مرحلة تضم العبارات والقواعد و<strong>القصص المنسقة بأسلوب Shadowing</strong> مع قراءة كاملة للقصة.</p>
+        <p>6 مراحل متكاملة (3 قصص و5 عبارات على الأقل لكل مرحلة) من <span class="hero-brand">مركز لاباركوه للغات</span>، وقسم الحروف يُفتح عند الضغط على زر <strong>الحروف والنطق</strong>.</p>
       </div>
       <div class="progress-wrap">
         <div class="progress-label"><span>تقدّم المراحل</span><span id="progress-pct">0%</span></div>
@@ -252,19 +259,24 @@
     </div>
 
     <div class="toolbar">
-      <button class="filter-btn active" onclick="setFilter('all', this)">الكل</button>
-      <button class="filter-btn" onclick="setFilter('phonics', this)">الحروف والنطق</button>
-      <button class="filter-btn" onclick="setFilter('A1', this)">A1</button>
-      <button class="filter-btn" onclick="setFilter('A2', this)">A2</button>
-      <button class="filter-btn" onclick="setFilter('B1', this)">B1</button>
-      <button class="filter-btn" onclick="setFilter('B2', this)">B2</button>
-      <button class="filter-btn" onclick="setFilter('C1', this)">C1</button>
-      <button class="filter-btn" onclick="setFilter('C2', this)">C2</button>
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
+      <button class="filter-btn" data-filter="phonics" onclick="setFilter('phonics', this)">🔤 الحروف والنطق</button>
+      <button class="filter-btn" data-filter="A1" onclick="setFilter('A1', this)">A1</button>
+      <button class="filter-btn" data-filter="A2" onclick="setFilter('A2', this)">A2</button>
+      <button class="filter-btn" data-filter="B1" onclick="setFilter('B1', this)">B1</button>
+      <button class="filter-btn" data-filter="B2" onclick="setFilter('B2', this)">B2</button>
+      <button class="filter-btn" data-filter="C1" onclick="setFilter('C1', this)">C1</button>
+      <button class="filter-btn" data-filter="C2" onclick="setFilter('C2', this)">C2</button>
       <input type="text" id="search-input" class="search-input" placeholder="ابحث عن مرحلة أو عبارة أو قصة..." oninput="renderHome()">
     </div>
 
-    <div id="phonics-section" class="section-card">
-      <div class="section-title">🔤 قسم الحروف الإنجليزية وقواعد نطقها (اضغط على أي كلمة لسماع نطقها)</div>
+    <div id="audio-status" class="audio-status"></div>
+
+    <div id="phonics-section" class="section-card view-hidden">
+      <div class="section-head">
+        <div class="section-title">🔤 قسم الحروف الإنجليزية وقواعد نطقها (اضغط على أي كلمة لسماع نطقها)</div>
+        <button class="btn btn-back" onclick="closePhonics()">إخفاء القسم ▲</button>
+      </div>
       <div id="letters-grid" class="letters-grid"></div>
       <div class="rules-grid">
         <div class="rule-box">
@@ -424,13 +436,15 @@ const SILENT_LETTERS = [
 const STAGES = [
   {
     id: 'A1', code: 'A1', title: 'المرحلة الأولى (المبتدئ A1)', color: '#002664',
-    desc: 'التحيات، التعارف، وقصص ملهمة للمستوى المبتدئ (توماس إديسون، ليونيل ميسي)',
+    desc: 'التحيات، التعارف، و3 قصص ملهمة للمستوى المبتدئ (إديسون، ميسي، ملالا)',
     grammarSummary: 'المضارع والماضي البسيط، الضمائر الشخصية، الجمل القصيرة المباشرة، وفهم السيرة الذاتية البسيطة.',
     phrases: [
       { tag: 'تحية', en: 'Hello! How are you?', ar: 'مرحباً! كيف حالك؟' },
       { tag: 'تعارف', en: 'My name is Ali and I am from Chad.', ar: 'اسمي علي وأنا من تشاد.' },
       { tag: 'إلهام', en: 'Failure is just a step to success.', ar: 'الفشل مجرد خطوة نحو النجاح.' },
-      { tag: 'مثابرة', en: 'He worked very hard and never gave up.', ar: 'عمل بجد كبير ولم يستسلم أبداً.' }
+      { tag: 'مثابرة', en: 'He worked very hard and never gave up.', ar: 'عمل بجد كبير ولم يستسلم أبداً.' },
+      { tag: 'تعليم', en: 'One child, one teacher, one book.', ar: 'طفل واحد، معلم واحد، كتاب واحد.' },
+      { tag: 'شكر', en: 'Thank you for your help today.', ar: 'شكراً لمساعدتك اليوم.' }
     ],
     stories: [
       {
@@ -442,12 +456,9 @@ const STAGES = [
           ['When he was a boy, his teachers said he was not smart.', 'عندما كان صبياً، قال معلموه إنه ليس ذكياً.'],
           ['He left school after only three months.', 'ترك المدرسة بعد ثلاثة أشهر فقط.'],
           ['His mother became his teacher at home.', 'أصبحت والدته معلمته في المنزل.'],
-          ['She loved him and helped him read many books.', 'أحبته وساعدته على قراءة العديد من الكتب.'],
           ['Edison liked to ask questions and try new things.', 'أحب إديسون طرح الأسئلة وتجربة أشياء جديدة.'],
           ['He failed thousands of times before making the light bulb.', 'فشل آلاف المرات قبل أن يصنع المصباح الكهربائي.'],
-          ['He never stopped trying.', 'لم يتوقف أبداً عن المحاولة.'],
-          ['He always said that failure is just a step to success.', 'كان يقول دائماً إن الفشل هو مجرد خطوة نحو النجاح.'],
-          ['Today, people all over the world use his inventions every day.', 'اليوم، يستخدم الناس في جميع أنحاء العالم اختراعاته كل يوم.']
+          ['Today, people all over the world use his inventions.', 'اليوم، يستخدم الناس في جميع أنحاء العالم اختراعاته.']
         ]
       },
       {
@@ -458,25 +469,35 @@ const STAGES = [
           ['Lionel Messi is a great football player.', 'ليونيل ميسي لاعب كرة قدم عظيم.'],
           ['He was born in Argentina.', 'وُلد في الأرجنتين.'],
           ['When he was eleven years old, he had a health problem.', 'عندما كان في الحادية عشرة من عمره، عانى من مشكلة صحية.'],
-          ['He was very small for his age, and medicine was expensive.', 'كان صغير الحجم جداً بالنسبة لعمره، وكان الدواء باهظ الثمن.'],
-          ['His family did not have enough money.', 'لم يكن لدى عائلته ما يكفي من المال.'],
-          ['A famous club in Spain, Barcelona, saw him play.', 'رآه نادٍ مشهور في إسبانيا، وهو برشلونة، وهو يلعب.'],
-          ['They loved his talent and paid for his medicine.', 'أُعجبوا بموهبته ودفعوا تكاليف علاجه.'],
+          ['A famous club in Spain saw him play.', 'رآه نادٍ مشهور في إسبانيا وهو يلعب.'],
           ['Messi moved to Spain and worked very hard every day.', 'انتقل ميسي إلى إسبانيا وعمل بجد كبير كل يوم.'],
-          ['He trained for many hours and never gave up.', 'تدرب لساعات طويلة ولم يستسلم أبداً.'],
           ['Now, he is one of the best players in history.', 'والآن، يُعد واحداً من أفضل اللاعبين في التاريخ.']
+        ]
+      },
+      {
+        badge: 'سيرة ملهمة • A1',
+        title: 'ملالا يوسفزاي (Malala Yousafzai)',
+        grammar: 'الجمل البسيطة + الهدف والحلم',
+        lines: [
+          ['Malala loved school and books from a young age.', 'أحبت ملالا المدرسة والكتب منذ سن مبكرة.'],
+          ['She wanted every girl to learn and read.', 'أرادت أن تتعلم كل فتاة وتقرأ.'],
+          ['She spoke on the radio about education.', 'تحدثت عبر الإذاعة عن التعليم.'],
+          ['Her family supported her brave voice.', 'دعمتها عائلتها في صوتها الشجاع.'],
+          ['She won the Nobel Peace Prize.', 'فازت بجائزة نوبل للسلام.']
         ]
       }
     ]
   },
   {
     id: 'A2', code: 'A2', title: 'المرحلة الثانية (الأساسي A2)', color: '#0284c7',
-    desc: 'قصص الكفاح والنجاح في المستوى الأساسي (جي كي رولينغ، العقيد ساندرز)',
+    desc: '3 قصص كفاح ونجاح في المستوى الأساسي (رولينغ، ساندرز، أودري هيبورن)',
     grammarSummary: 'الماضي البسيط، أدوات الربط (however, finally)، ووصف التجارب الحياتية.',
     phrases: [
       { tag: 'إصرار', en: 'She felt sad, but she did not quit.', ar: 'شعرت بالحزن، لكنها لم تستسلم.' },
       { tag: 'تجربة', en: 'Instead of giving up, he decided to try again.', ar: 'بدلاً من الاستسلام، قرر المحاولة مجدداً.' },
-      { tag: 'نجاح', en: 'It became a massive success around the world.', ar: 'حقق نجاحاً هائلاً حول العالم.' }
+      { tag: 'نجاح', en: 'It became a massive success around the world.', ar: 'حقق نجاحاً هائلاً حول العالم.' },
+      { tag: 'سفر', en: 'He traveled across the country in his old car.', ar: 'سافر عبر البلاد بسيارته القديمة.' },
+      { tag: 'بداية', en: 'Every big story starts with one small step.', ar: 'كل قصة كبيرة تبدأ بخطوة صغيرة.' }
     ],
     stories: [
       {
@@ -484,16 +505,11 @@ const STAGES = [
         title: 'جي كي رولينغ (J.K. Rowling)',
         grammar: 'الماضي البسيط + التضاد بـ however و but',
         lines: [
-          ['Before J.K. Rowling became a famous writer, her life was very difficult.', 'قبل أن تصبح جي كي رولينغ كاتبة مشهورة، كانت حياتها صعبة للغاية.'],
-          ['She did not have a job, and she had to take care of her young daughter alone.', 'لم تكن تملك وظيفة، وكان عليها رعاية ابنتها الصغيرة بمفردها.'],
-          ['They lived in a small apartment and had very little money.', 'عاشتا في شقة صغيرة وكان لديهما القليل جداً من المال.'],
-          ['However, Rowling loved writing stories.', 'ومع ذلك، أحبت رولينغ كتابة القصص.'],
-          ['She went to local cafes to write while her baby slept.', 'كانت تذهب إلى المقاهي المحلية للكتابة بينما تنام طفلها.'],
-          ['She finished her first book, Harry Potter, and sent it to twelve different publishers.', 'أنهت كتابها الأول، "هاري بوتر"، وأرسلته إلى اثني عشر ناشراً مختلفاً.'],
-          ['Every single publisher rejected her story.', 'رفض كل ناشر قصتها.'],
-          ['She felt sad, but she did not quit.', 'شعرت بالحزن، لكنها لم تستسلم.'],
-          ['Finally, a small company agreed to print her book.', 'أخيراً، وافقت شركة صغيرة على طباعة كتابها.'],
-          ['It became a massive success around the world.', 'وحقق نجاحاً هائلاً حول العالم.']
+          ['Before J.K. Rowling became famous, her life was very difficult.', 'قبل أن تصبح جي كي رولينغ مشهورة، كانت حياتها صعبة للغاية.'],
+          ['She lived in a small apartment with her daughter.', 'عاشت في شقة صغيرة مع ابنتها.'],
+          ['However, Rowling loved writing stories in cafes.', 'ومع ذلك، أحبت رولينغ كتابة القصص في المقاهي.'],
+          ['Publishers rejected her first book twelve times.', 'رفض الناشرون كتابها الأول اثنتي عشرة مرة.'],
+          ['Finally, it became a massive success.', 'وأخيراً، حقق نجاحاً هائلاً.']
         ]
       },
       {
@@ -501,27 +517,37 @@ const STAGES = [
         title: 'العقيد ساندرز (Colonel Sanders)',
         grammar: 'الماضي البسيط + التعابير الزمنية',
         lines: [
-          ['Harland Sanders had many different jobs during his life.', 'عمل هارلاند ساندرز في العديد من الوظائف المختلفة خلال حياته.'],
-          ['These included working as a farmer and a gas station worker.', 'بما في ذلك العمل كمزارع وعامل في محطة وقود.'],
-          ['He loved cooking chicken with his own special recipe.', 'أحب طهي الدجاج بوصفته الخاصة.'],
-          ['When he was sixty-five years old, he retired.', 'عندما بلغ الخامسة والستين من عمره، تقاعد.'],
-          ['He realized he had very little money to live on.', 'وأدرك أنه يملك القليل جداً من المال للعيش.'],
-          ['Instead of giving up, he decided to sell his chicken recipe to restaurants.', 'وبدلاً من الاستسلام، قرر بيع وصفة الدجاج الخاصة به للمطاعم.'],
-          ['He traveled across the country in his old car and slept on the back seat.', 'سافر عبر البلاد في سيارته القديمة وكان ينام في المقعد الخلفي.'],
-          ['Restaurants rejected his recipe more than one thousand times!', 'رفضت المطاعم وصفته أكثر من ألف مرة!'],
-          ['Finally, one restaurant said yes.', 'وأخيراً، وافق أحد المطاعم.'],
-          ['That was the beginning of KFC.', 'وكانت تلك بداية سلسلة مطاعم "كنتاكي".']
+          ['Harland Sanders had many different jobs during his life.', 'عمل هارلاند ساندرز في وظائف متعددة خلال حياته.'],
+          ['He retired at sixty-five with very little money.', 'تقاعد في الخامسة والستين بقليل من المال.'],
+          ['He traveled to sell his special chicken recipe.', 'سافر لبيع وصفة الدجاج الخاصة به.'],
+          ['Restaurants rejected him over a thousand times.', 'رفضته المطاعم أكثر من ألف مرة.'],
+          ['One yes started a global brand.', 'و"نعم" واحدة بدأت علامة تجارية عالمية.']
+        ]
+      },
+      {
+        badge: 'سيرة ملهمة • A2',
+        title: 'رحلة تعلم لغة جديدة (Learning a Language)',
+        grammar: 'العادات اليومية + المستقبل',
+        lines: [
+          ['At first, English words sounded very fast.', 'في البداية، بدت الكلمات الإنجليزية سريعة جداً.'],
+          ['Ali practiced fifteen minutes every morning.', 'تدرّب علي خمس عشرة دقيقة كل صباح.'],
+          ['He listened to short stories and repeated aloud.', 'استمع إلى قصص قصيرة وكرر بصوت عالٍ.'],
+          ['Mistakes helped him remember new rules.', 'ساعدته الأخطاء على تذكر قواعد جديدة.'],
+          ['After six months, he could speak with confidence.', 'بعد ستة أشهر، أصبح يتحدث بثقة.']
         ]
       }
     ]
   },
   {
     id: 'B1', code: 'B1', title: 'المرحلة الثالثة (المتوسط B1)', color: '#16a34a',
-    desc: 'قصص التحول والإبداع في المستوى المتوسط (والت ديزني، أوبرا وينفري)',
+    desc: '3 قصص تحول وإبداع في المستوى المتوسط (ديزني، أوبرا، مايكل جوردان)',
     grammarSummary: 'المضارع التام، الجمل الوصفية، والتعبير عن التحديات والنجاح.',
     phrases: [
       { tag: 'إبداع', en: 'Despite these painful failures, he kept going.', ar: 'رغم هذه الإخفاقات المؤلمة، واصل طريقه.' },
-      { tag: 'تعاطف', en: 'Her empathy became her greatest strength.', ar: 'أصبح تعاطفها أعظم نقاط قوتها.' }
+      { tag: 'تعاطف', en: 'Her empathy became her greatest strength.', ar: 'أصبح تعاطفها أعظم نقاط قوتها.' },
+      { tag: 'تحول', en: 'Setbacks can sharpen your vision.', ar: 'يمكن للإخفاقات أن تصقل رؤيتك.' },
+      { tag: 'تدريب', en: 'Consistency beats intensity over time.', ar: 'الاستمرارية تتفوق على الاندفاع مع الوقت.' },
+      { tag: 'فرصة', en: 'A closed door often leads to a better room.', ar: 'الباب المغلق يقود غالباً إلى غرفة أفضل.' }
     ],
     stories: [
       {
@@ -529,16 +555,11 @@ const STAGES = [
         title: 'والت ديزني (Walt Disney)',
         grammar: 'التضاد بـ despite و yet + الماضي البسيط',
         lines: [
-          ['Walt Disney is a name known for magic and creativity.', 'يُعرف اسم والت ديزني بالسحر والإبداع.'],
-          ['Yet his early career was full of setbacks.', 'ومع ذلك كانت بداية مسيرته المهنية مليئة بالإخفاقات.'],
-          ['As a young man, he worked as a cartoonist for a local newspaper.', 'في شبابه، عمل كرسام كاريكاتير في صحيفة محلية.'],
-          ['Unfortunately, his editor fired him for lacking imagination.', 'ولسوء الحظ، طرده رئيس التحرير مدعياً افتقاره للخيال.'],
-          ['Later, Disney started his own animation studio.', 'لاحقاً، أسس ديزني استوديو الرسوم المتحركة الخاص به.'],
-          ['It quickly went bankrupt because he could not pay his bills.', 'والذي سرعان ما أفلس لعجزه عن سداد فواتيره.'],
-          ['Despite these painful failures, he packed his bags and moved to Hollywood.', 'ورغم هذه الإخفاقات المؤلمة، حزم حقائبه وانتقل إلى هوليوود.'],
-          ['He arrived there with almost nothing.', 'ووصل إلى هناك وهو لا يملك شيئاً تقريباً.'],
-          ['There, he created Mickey Mouse, a character that changed entertainment forever.', 'هناك، ابتكر شخصية "ميكي ماوس" التي غيرت عالم الترفيه إلى الأبد.'],
-          ['He eventually built a global empire.', 'وبنى إمبراطورية عالمية.']
+          ['Walt Disney faced early setbacks in his career.', 'واجه والت ديزني إخفاقات مبكرة في مسيرته.'],
+          ['An editor once fired him for lacking imagination.', 'فصله رئيس تحرير ذات مرة بدعوى افتقاره للخيال.'],
+          ['His first studio went bankrupt.', 'أفلس استوديوه الأول.'],
+          ['He moved to Hollywood and created Mickey Mouse.', 'انتقل إلى هوليوود وابتكر ميكي ماوس.'],
+          ['He built a global entertainment empire.', 'وبنى إمبراطورية ترفيهية عالمية.']
         ]
       },
       {
@@ -546,27 +567,35 @@ const STAGES = [
         title: 'أوبرا وينفري (Oprah Winfrey)',
         grammar: 'المقارنة + السرد التحفيزي',
         lines: [
-          ['Oprah Winfrey grew up in extreme poverty in rural Mississippi.', 'نشأت أوبرا وينفري في فقر مدقع في ريف ولاية ميسيسيبي.'],
-          ['She faced severe challenges throughout her childhood.', 'وواجهت تحديات قاسية طوال طفولتها.'],
-          ['Despite her difficult environment, she was a brilliant student.', 'ورغم بيئتها الصعبة، كانت طالبة متفوقة.'],
-          ['She loved reading and public speaking.', 'كانت تحب القراءة والخطابة.'],
-          ['She eventually landed a job as a news anchor in Baltimore.', 'حصلت في النهاية على وظيفة مذيعة أخبار في بالتيمور.'],
-          ['That moment seemed like a dream come true.', 'وهو ما بدا وكأنه حلم يتحقق.'],
-          ['However, her bosses fired her from television news.', 'ومع ذلك، قام رؤساؤها بفصلها من الأخبار التلفزيونية.'],
-          ['Instead of letting this break her spirit, she moved to a morning talk show.', 'وبدلاً من أن تسمح لهذا الأمر بتحطيم معنوياتها، انتقلت إلى برنامج حواري صباحي.'],
-          ['There, her empathy became her greatest strength.', 'حيث أصبح تعاطفها أعظم نقاط قوتها.'],
-          ['It turned her into a media legend.', 'مما حولها إلى أسطورة إعلامية.']
+          ['Oprah Winfrey grew up in severe poverty.', 'نشأت أوبرا وينفري في فقر مدقع.'],
+          ['Reading and speaking opened doors for her.', 'فتحت القراءة والخطابة الأبواب أمامها.'],
+          ['After leaving news anchoring, she found her voice in talk shows.', 'بعد ترك تقديم الأخبار، وجدت صوتها في البرامج الحوارية.'],
+          ['Her empathy became her greatest strength.', 'أصبح تعاطفها أعظم نقاط قوتها.']
+        ]
+      },
+      {
+        badge: 'سيرة ملهمة • B1',
+        title: 'مايكل جوردان (Michael Jordan)',
+        grammar: 'الماضي التام البسيط + الإرادة',
+        lines: [
+          ['Michael Jordan was cut from his varsity team in high school.', 'استُبعد مايكل جوردان من فريق المدرسة الثانوية الأساسي.'],
+          ['Instead of quitting, he trained before dawn.', 'بدلاً من الاستسلام، تدرب قبل الفجر.'],
+          ['He analyzed every missed shot to improve.', 'حلل كل رمية ضائعة ليتحسن.'],
+          ['Hard work turned rejection into championships.', 'حوّل العمل الجاد الرفض إلى بطولات.']
         ]
       }
     ]
   },
   {
     id: 'B2', code: 'B2', title: 'المرحلة الرابعة (فوق المتوسط B2)', color: '#d99b00',
-    desc: 'قصص القيادة والصمود في المستوى فوق المتوسط (ستيف جوبز، نيلسون مانديلا)',
+    desc: '3 قصص قيادة وصمود (ستيف جوبز، نيلسون مانديلا، روزا باركس)',
     grammarSummary: 'المبني للمجهول، الجمل المركبة، والتعبير عن التحولات الكبرى.',
     phrases: [
       { tag: 'قيادة', en: 'He spearheaded the creation of a new era.', ar: 'قاد ابتكار حقبة جديدة.' },
-      { tag: 'تسامح', en: 'He preached reconciliation rather than revenge.', ar: 'دعا إلى المصالحة بدلاً من الانتقام.' }
+      { tag: 'تسامح', en: 'He preached reconciliation rather than revenge.', ar: 'دعا إلى المصالحة بدلاً من الانتقام.' },
+      { tag: 'كرامة', en: 'Quiet courage can move an entire nation.', ar: 'الشجاعة الهادئة يمكن أن تحرك أمة بأكملها.' },
+      { tag: 'ابتكار', en: 'Simplicity requires disciplined thinking.', ar: 'البساطة تتطلب تفكيراً منضبطاً.' },
+      { tag: 'صمود', en: 'Resilience is forged under pressure.', ar: 'الصمود يُصقل تحت الضغط.' }
     ],
     stories: [
       {
@@ -574,16 +603,10 @@ const STAGES = [
         title: 'ستيف جوبز (Steve Jobs)',
         grammar: 'المبني للمجهول + السرد الزمني المتقدم',
         lines: [
-          ['Steve Jobs co-founded Apple in his parents’ garage.', 'شارك ستيف جوبز في تأسيس شركة "أبل" في مرآب والديه.'],
-          ['He revolutionized the personal computer industry in his twenties.', 'محدثاً ثورة في صناعة الحواسيب الشخصية وهو في العشرينات من عمره.'],
-          ['However, as the company grew, internal conflicts emerged.', 'ومع نمو الشركة، نشبت صراعات داخلية بين جوبز ومجلس الإدارة.'],
-          ['At the age of thirty, he was publicly fired from Apple.', 'وفي سن الثلاثين، تم فصله علناً من الشركة ذاتها التي بناها من الصفر.'],
-          ['Devastated yet determined, Jobs refused to fade away.', 'ورغم شعوره بالدمار، أصرّ جوبز على عدم التواري عن الأنظار.'],
-          ['During his time away, he founded NeXT and acquired Pixar.', 'وخلال فترة ابتعاده، أسس شركة "نيكست" واستحوذ على "بيكسار".'],
-          ['Pixar went on to become a leading animation studio.', 'والتي أصبحت من أبرز استوديوهات الرسوم المتحركة في العالم.'],
-          ['Twelve years later, Apple bought NeXT and brought Jobs back as CEO.', 'وبعد اثني عشر عاماً، اشترت أبل شركة نيكست ليعود جوبز رئيساً تنفيذياً.'],
-          ['He spearheaded the creation of the iPhone.', 'وقاد ابتكار هاتف "آيفون".'],
-          ['That transformed modern technology.', 'مغيّراً وجه التكنولوجيا الحديثة.']
+          ['Steve Jobs co-founded Apple in a garage.', 'شارك ستيف جوبز في تأسيس أبل في مرآب.'],
+          ['He was ousted from the company he helped build.', 'أُبعد من الشركة التي ساعد في بنائها.'],
+          ['During his exile, he led NeXT and Pixar.', 'خلال ابتعاده، قاد نيكست وبيكسار.'],
+          ['Upon returning, he spearheaded the iPhone.', 'وعند عودته، قاد ابتكار الآيفون.']
         ]
       },
       {
@@ -591,27 +614,35 @@ const STAGES = [
         title: 'نيلسون مانديلا (Nelson Mandela)',
         grammar: 'الروابط السببية + التسامح والعدالة',
         lines: [
-          ['Nelson Mandela dedicated his life to fighting apartheid in South Africa.', 'كرّس نيلسون مانديلا حياته لمحاربة نظام الفصل العنصري الجائر في جنوب أفريقيا.'],
-          ['Because of his activism for racial equality, he was sentenced to life imprisonment.', 'وبسبب نشاطه الدؤوب من أجل المساواة العرقية، حُكم عليه بالسجن مدى الحياة.'],
-          ['Mandela spent twenty-seven years behind bars.', 'أمضى مانديلا سبعة وعشرين عاماً خلف القضبان.'],
-          ['Harsh conditions often threatened his health.', 'غالباً في ظروف قاسية هددت صحته.'],
-          ['Yet, prison did not breed bitterness in his heart.', 'ومع ذلك، لم يزرع السجن المرارة في قلبه.'],
-          ['Instead, he used those decades to educate himself.', 'بل استغل تلك العقود لتثقيف نفسه.'],
-          ['He also learned the language of his captors.', 'وتعلم لغة سجّانيه.'],
-          ['Upon his release in 1990, he preached reconciliation rather than revenge.', 'وعند إطلاق سراحه عام 1990، دعا إلى المصالحة بدلاً من الانتقام.'],
-          ['He became South Africa’s first Black president.', 'ليصبح في نهاية المطاف أول رئيس أسود لجنوب أفريقيا.'],
-          ['He remains a global symbol of forgiveness and resilience.', 'ورمزاً عالمياً للتسامح والصمود.']
+          ['Mandela spent twenty-seven years in prison for equality.', 'أمضى مانديلا 27 عاماً في السجن من أجل المساواة.'],
+          ['Prison did not breed bitterness in his heart.', 'لم يزرع السجن المرارة في قلبه.'],
+          ['He preached reconciliation rather than revenge.', 'دعا إلى المصالحة بدلاً من الانتقام.'],
+          ['He became a symbol of forgiveness.', 'وأصبح رمزاً للتسامح.']
+        ]
+      },
+      {
+        badge: 'سيرة ملهمة • B2',
+        title: 'روزا باركس (Rosa Parks)',
+        grammar: 'التاريخ والعدالة الاجتماعية',
+        lines: [
+          ['Rosa Parks refused to surrender her seat in 1955.', 'رفضت روزا باركس التنازل عن مقعدها عام 1955.'],
+          ['Her decision sparked a historic bus boycott.', 'أشعل قرارها مقاطعة تاريخية للحافلات.'],
+          ['Ordinary citizens organized for civil rights.', 'نظّم مواطنون عاديون جهوداً للحقوق المدنية.'],
+          ['Laws changed because people stood together.', 'وتغيرت القوانين لأن الناس وقفوا معاً.']
         ]
       }
     ]
   },
   {
     id: 'C1', code: 'C1', title: 'المرحلة الخامسة (المتقدم C1)', color: '#7c3aed',
-    desc: 'خطاب شاكيرا (Shadowing) وقصص متقدمة (أبراهام لينكولن، ماري كوري)',
+    desc: 'خطاب شاكيرا + أبراهام لينكولن + ماري كوري',
     grammarSummary: 'التراكيب الأكاديمية المتقدمة، القلب النحوي، والخطابة المؤثرة.',
     phrases: [
       { tag: 'خطابة', en: 'Education is the key to eradicating poverty.', ar: 'التعليم هو مفتاح القضاء على الفقر.' },
-      { tag: 'صمود', en: 'Unwavering resolve turns setbacks into stepping stones.', ar: 'العزيمة الراسخة تحوّل الانتكاسات إلى درجات صعود.' }
+      { tag: 'صمود', en: 'Unwavering resolve turns setbacks into stepping stones.', ar: 'العزيمة الراسخة تحوّل الانتكاسات إلى درجات صعود.' },
+      { tag: 'علم', en: 'Scientific inquiry demands patience and rigor.', ar: 'البحث العلمي يتطلب صبراً وصرامة.' },
+      { tag: 'بلاغة', en: 'Clarity of purpose anchors public persuasion.', ar: 'وضوح الغاية يرسّخ الإقناع العام.' },
+      { tag: 'إرث', en: 'Enduring legacies outlive institutional barriers.', ar: 'الإرث الراسخ يبقى أطول من الحواجز المؤسسية.' }
     ],
     stories: [
       {
@@ -620,14 +651,8 @@ const STAGES = [
         grammar: 'الخطابة الرسمية + عبارات التقدير والهدف',
         lines: [
           ['Good morning, your highness, excellencies, friends and colleagues.', 'صباح الخير أصحاب السمو والسعادة، الأصدقاء والزملاء.'],
-          ['I would like to thank you for the opportunity to be here today.', 'أودّ شكركم على فرصة تواجدي هنا اليوم.'],
-          ['It’s also an honor to join forces with Educate A Child.', 'إنه لشرف لي أيضاً أن أتكاتف مع منظمة علّم طفلاً.'],
-          ['This is an organization led by a woman who has shown relentless dedication.', 'منظمة تقودها امرأة أظهرت تفانياً لا يكلّ لإدخال كل طفل إلى المدرسة.'],
-          ['This is an exciting day for us because it marks a new era in Colombia.', 'هذا يوم حماسي لنا لأنه يمثّل بداية عهد جديد في وطني الأم كولومبيا.'],
-          ['Most of you may know me as an artist and entertainer.', 'قد يعرفني معظمكم كفنانة ومؤدية ترفيهية.'],
-          ['That’s indeed my calling since I was 13 years old.', 'وهذا بالفعل هو شغفي وما كنت أفعله منذ أن كان عمري 13 عاماً.'],
-          ['I never would have imagined my work would serve my greater purpose in life.', 'لكنني ما كنت لأتخيل أبداً أن عملي سيكون الوسيلة لأخدم غايتي الكبرى في الحياة.'],
-          ['We are working towards eradicating poverty through the power of education.', 'للعمل على القضاء على الفقر من خلال قوة التعليم.']
+          ['It’s an honor to join forces with Educate A Child.', 'إنه لشرف لي أن أتكاتف مع منظمة علّم طفلاً.'],
+          ['We are working towards eradicating poverty through education.', 'نعمل على القضاء على الفقر عبر التعليم.']
         ]
       },
       {
@@ -635,15 +660,9 @@ const STAGES = [
         title: 'أبراهام لينكولن (Abraham Lincoln)',
         grammar: 'التراكيب الاسمية + الصمود القيادي',
         lines: [
-          ['Abraham Lincoln’s path to the presidency was paved with relentless adversity.', 'كان طريق أبراهام لينكولن نحو الرئاسة محفوفاً بالشدائد المتواصلة.'],
-          ['Born into a destitute frontier family, he had virtually no formal schooling.', 'وُلد لعائلة فقيرة في المناطق الحدودية، ولم يتلقَّ أي تعليم نظامي يُذكر.'],
-          ['Yet he cultivated a profound intellect through voracious self-study.', 'ومع ذلك صقل عقلاً فذّاً من خلال المطالعة الذاتية النهمة.'],
-          ['Throughout his adulthood, Lincoln endured business bankruptcies and personal tragedy.', 'طوال مرحلة رشده، تجرّع لينكولن مرارة إفلاس مشاريعه ومآسي الفقدان.'],
-          ['He also faced repeated defeats in congressional and senatorial elections.', 'فضلاً عن هزائم متكررة في انتخابات الكونغرس ومجلس الشيوخ.'],
-          ['Most individuals would have succumbed to despair under such setbacks.', 'كان معظم الناس ليستسلموا لليأس تحت وطأة هذه الانتكاسات الساحقة.'],
-          ['Nevertheless, Lincoln possessed an extraordinary capacity for perseverance.', 'إلا أن لينكولن امتلك قدرة استثنائية على المثابرة.'],
-          ['He viewed every defeat not as a permanent verdict, but as a stepping stone.', 'ناظراً إلى كل هزيمة لا كحكم نهائي، بل كحجر أساس للمضي قدماً.'],
-          ['His unwavering resolve guided the United States through the Civil War.', 'وقد قادت عزيمته الراسخة الولايات المتحدة لتجاوز الحرب الأهلية.']
+          ['Abraham Lincoln’s path to the presidency was paved with adversity.', 'كان طريق لينكولن نحو الرئاسة محفوفاً بالشدائد.'],
+          ['He viewed every defeat as a stepping stone.', 'نظر إلى كل هزيمة كحجر أساس للمضي قدماً.'],
+          ['His unwavering resolve guided the nation through crisis.', 'قادت عزيمته الراسخة الأمة خلال الأزمة.']
         ]
       },
       {
@@ -651,25 +670,23 @@ const STAGES = [
         title: 'ماري كوري (Marie Curie)',
         grammar: 'الوصف العلمي + الإنجاز التاريخي',
         lines: [
-          ['Marie Curie’s scientific triumphs were forged amid systemic prejudice.', 'صيغت انتصارات ماري كوري العلمية في بوتقة التحيز الممنهج.'],
-          ['As a woman in late nineteenth-century Poland, she was barred from higher education.', 'وبصفتها امرأة في بولندا أواخر القرن التاسع عشر، حُرمت من التعليم العالي.'],
-          ['She attended clandestine classes before relocating to Paris.', 'مما اضطرها لحضور دروس سرية قبل أن تنتقل إلى باريس.'],
-          ['Alongside her husband Pierre, she conducted groundbreaking research on radioactivity.', 'وإلى جانب زوجها بيير، أجرت أبحاثاً رائدة حول النشاط الإشعاعي.'],
-          ['They isolated radium through backbreaking manual labor.', 'مستخلصةً عنصر الراديوم عبر عمل يدوي شاق.'],
-          ['Despite initial skepticism and the tragic death of Pierre, she persisted.', 'ورغم التشكيك الأولي والوفاة المأساوية لبيير، واصلت كوري أبحاثها بصرامة.'],
-          ['She became the first person to win two Nobel Prizes in distinct scientific fields.', 'لتصبح أول شخص يفوز بجائزتي نوبل في مجالين علميين مختلفين.'],
-          ['Her legacy forever altered modern physics and medicine.', 'مغيّرةً بذلك مسار الفيزياء والطب الحديث إلى الأبد.']
+          ['Marie Curie’s triumphs were forged amid systemic prejudice.', 'صيغت انتصارات ماري كوري وسط تحيز ممنهج.'],
+          ['She isolated radium through relentless labor.', 'استخلصت الراديوم بعمل دؤوب.'],
+          ['She won two Nobel Prizes in distinct fields.', 'فازت بجائزتي نوبل في مجالين مختلفين.']
         ]
       }
     ]
   },
   {
     id: 'C2', code: 'C2', title: 'المرحلة السادسة (الإتقان C2)', color: '#C60C30',
-    desc: 'البلاغة، السخرية والظلال اللغوية، والتعبيرات الاصطلاحية الدقيقة',
+    desc: '3 نصوص أدبية وبلاغية في السخرية، الإيجاز، والظلال اللغوية',
     grammarSummary: 'التلاعب الأسلوبي، المجاز والكنية، الإيجاز البلاغي، والتمييز الدقيق بين السجلات اللغوية.',
     phrases: [
       { tag: 'بلاغة', en: 'That remark cuts to the heart of the matter.', ar: 'هذه الملاحظة تصيب جوهر الموضوع.' },
-      { tag: 'إيجاز', en: 'Brevity is the sharpest edge of persuasion.', ar: 'الإيجاز أحدّ نصل في الإقناع.' }
+      { tag: 'إيجاز', en: 'Brevity is the sharpest edge of persuasion.', ar: 'الإيجاز أحدّ نصل في الإقناع.' },
+      { tag: 'تأمل', en: 'Silence often edits what haste would overstate.', ar: 'الصمت غالباً يحرر ما تبالغ فيه العجلة.' },
+      { tag: 'نبرة', en: 'Irony invites the listener to read between lines.', ar: 'السخرية تدعو السامع للقراءة بين السطور.' },
+      { tag: 'حكمة', en: 'Wisdom rarely announces itself at full volume.', ar: 'نادراً ما تعلن الحكمة عن نفسها بأعلى صوت.' }
     ],
     stories: [
       {
@@ -678,12 +695,28 @@ const STAGES = [
         grammar: 'السرد الأدبي + التوازن الأسلوبي',
         lines: [
           ['Rain tapped an irregular meter against the glass.', 'قرع المطر إيقاعاً غير منتظم على الزجاج.'],
-          ['We spoke of ambitions that had quietly matured.', 'تحدثنا عن طموحات نضجت بهدوء.'],
           ['Youth prizes certainty; age prizes better questions.', 'تُعلي الفتوة اليقين؛ ويُعلي النضج الأسئلة الأفضل.'],
-          ['Every detour had taught a grammar of its own.', 'كان لكل انعطاف نحوه الخاص الذي علّمه.'],
-          ['Neither of us needed to win the argument.', 'لم يحتج أي منا إلى كسب الجدال.'],
-          ['Shared pauses held more meaning than rebuttal.', 'حملت الوقفات المشتركة معنى أكبر من الرد.'],
-          ['Some conversations stay luminous long after.', 'تبقى بعض الأحاديث مضيئة طويلاً بعد انتهائها.']
+          ['Shared pauses held more meaning than rebuttal.', 'حملت الوقفات المشتركة معنى أكبر من الرد.']
+        ]
+      },
+      {
+        badge: 'نقد أسلوبي • C2',
+        title: 'تشريح الإقناع الهادئ',
+        grammar: 'الظلال الدلالية + الحجاج',
+        lines: [
+          ['True rhetoric persuades without cornering the intellect.', 'البلاغة الحقيقية تقنع دون محاصرة العقل.'],
+          ['Precision turns a modest claim into an unassailable one.', 'الدقة تحوّل الادعاء المتواضع إلى حجة متماسكة.'],
+          ['Restraint signals mastery far more reliably than ornament.', 'ضبط النفس يدل على التمكن أكثر من الزخرف.']
+        ]
+      },
+      {
+        badge: 'تأملات • C2',
+        title: 'ذاكرة اللغة',
+        grammar: 'الاستعارة الممتدة + الإيقاع',
+        lines: [
+          ['Every idiom preserves a forgotten weather of thought.', 'كل تعبير اصطلاحي يحفظ مناخاً منسياً للفكر.'],
+          ['Translation is not transfer; it is faithful negotiation.', 'الترجمة ليست نقلاً؛ إنها تفاوض أمين.'],
+          ['What endures is rarely the loudest sentence.', 'ما يدوم نادراً ما يكون الجملة الأعلى صوتاً.']
         ]
       }
     ]
@@ -691,8 +724,54 @@ const STAGES = [
 ];
 
 let state = JSON.parse(localStorage.getItem('labarkoh_v6_state') || '{"xp":0,"completed":[],"streak":1}');
-let currentFilter = 'all', currentStage = null, fcIdx = 0, fcFlipped = false, quizIdx = 0, quizScore = 0;
+let currentFilter = 'all', phonicsOpen = false, currentStage = null, fcIdx = 0, fcFlipped = false, quizIdx = 0, quizScore = 0;
 let storyPlayTimer = null, isReadingStory = false, activeStoryKey = null;
+let cachedVoices = [], audioCtx = null;
+
+function setAudioStatus(msg, isError = false) {
+  const el = document.getElementById('audio-status');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = msg ? 'block' : 'none';
+  el.style.color = isError ? '#b91c1c' : '#0369a1';
+  el.style.background = isError ? '#fef2f2' : '#f0f9ff';
+  el.style.borderColor = isError ? '#fecaca' : '#bae6fd';
+}
+
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  cachedVoices = window.speechSynthesis.getVoices() || [];
+}
+
+function pickEnglishVoice() {
+  if (!cachedVoices.length && 'speechSynthesis' in window) {
+    cachedVoices = window.speechSynthesis.getVoices() || [];
+  }
+  return (
+    cachedVoices.find(v => /^en-US/i.test(v.lang)) ||
+    cachedVoices.find(v => /^en-GB/i.test(v.lang)) ||
+    cachedVoices.find(v => /^en/i.test(v.lang)) ||
+    null
+  );
+}
+
+function playFallbackBeep() {
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtx) audioCtx = new AudioContextClass();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 520;
+    gain.gain.value = 0.04;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.12);
+  } catch (_) {}
+}
 
 function mountEmblem() {
   const tpl = document.getElementById('emblem-svg');
@@ -703,23 +782,75 @@ function mountEmblem() {
     box.innerHTML = ''; box.appendChild(s);
   }
 }
-function speak(text, rate = 0.78, onEnd = null) {
-  if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US';
-  u.rate = rate;
-  if (onEnd) u.onend = onEnd;
-  u.onerror = () => { if (onEnd) onEnd(); };
-  window.speechSynthesis.speak(u);
+
+function speak(text, rate = 0.82, onEnd = null) {
+  if (!('speechSynthesis' in window)) {
+    setAudioStatus('محرك النطق الصوتي غير مدعوم في هذا المتصفح.', true);
+    playFallbackBeep();
+    if (onEnd) setTimeout(onEnd, 900);
+    return;
+  }
+
+  try {
+    window.speechSynthesis.cancel();
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+
+    const u = new SpeechSynthesisUtterance(text);
+    const voice = pickEnglishVoice();
+    if (voice) u.voice = voice;
+    u.lang = voice ? voice.lang : 'en-US';
+    u.rate = rate;
+    u.pitch = 1;
+    u.volume = 1;
+
+    let finished = false;
+    const estimatedMs = Math.max(1400, Math.min(9000, text.length * 75));
+    const safetyTimer = setTimeout(() => {
+      if (finished) return;
+      finished = true;
+      if (onEnd) onEnd();
+    }, estimatedMs);
+
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(safetyTimer);
+      if (onEnd) onEnd();
+    };
+
+    u.onend = done;
+    u.onerror = (e) => {
+      clearTimeout(safetyTimer);
+      if (e && e.error === 'interrupted') {
+        finished = true;
+        return;
+      }
+      setAudioStatus('تعذّر تشغيل الصوت تلقائياً — تأكد من تفعيل الصوت في الجهاز أو تثبيت صوت إنجليزي.', true);
+      playFallbackBeep();
+      done();
+    };
+
+    setAudioStatus('');
+    window.speechSynthesis.speak(u);
+    setTimeout(() => {
+      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+    }, 60);
+  } catch (_) {
+    setAudioStatus('حدث خطأ أثناء محاولة تشغيل الصوت.', true);
+    playFallbackBeep();
+    if (onEnd) setTimeout(onEnd, 900);
+  }
 }
-function speakWord(word) { speak(word, 0.72); }
+
+function speakWord(word) { speak(word, 0.78); }
 
 function stopStoryReading() {
   isReadingStory = false;
   activeStoryKey = null;
   clearTimeout(storyPlayTimer);
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
   document.querySelectorAll('.shadow-row.active-line').forEach(r => r.classList.remove('active-line'));
   document.querySelectorAll('[data-play-story]').forEach(btn => {
     btn.textContent = '▶️ قراءة القصة كاملة';
@@ -757,8 +888,9 @@ function toggleReadFullStory(storyIdx, btn) {
     }
     const text = lines[i][0];
     i++;
-    speak(text, 0.78, () => {
-      storyPlayTimer = setTimeout(readNext, 260);
+    speak(text, 0.82, () => {
+      if (!isReadingStory || activeStoryKey !== key) return;
+      storyPlayTimer = setTimeout(readNext, 280);
     });
   };
   readNext();
@@ -798,17 +930,44 @@ function renderLetters() {
   renderRuleItems('special-clusters-list', SPECIAL_CLUSTERS);
   renderRuleItems('silent-letters-list', SILENT_LETTERS);
 }
+function syncFilterButtons() {
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    const f = b.dataset.filter;
+    const active = f === 'phonics' ? phonicsOpen : (currentFilter === f && !phonicsOpen);
+    b.classList.toggle('active', active);
+  });
+}
 function setFilter(f, btn) {
-  currentFilter = f;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  if (f === 'phonics') {
+    phonicsOpen = !phonicsOpen;
+    if (phonicsOpen) currentFilter = 'all';
+  } else {
+    currentFilter = f;
+    phonicsOpen = false;
+  }
+  syncFilterButtons();
+  renderHome();
+  if (phonicsOpen) {
+    document.getElementById('phonics-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+function closePhonics() {
+  phonicsOpen = false;
+  syncFilterButtons();
   renderHome();
 }
 function renderHome() {
   const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
-  document.getElementById('phonics-section').classList.toggle('view-hidden', !(currentFilter === 'all' || currentFilter === 'phonics'));
+  const phonicsEl = document.getElementById('phonics-section');
   const container = document.getElementById('stages-container');
-  if (currentFilter === 'phonics') { container.innerHTML = ''; return; }
+
+  phonicsEl.classList.toggle('view-hidden', !phonicsOpen);
+
+  if (phonicsOpen && !q) {
+    container.innerHTML = '';
+    return;
+  }
+
   const list = STAGES.filter(s => {
     if (currentFilter !== 'all' && s.id !== currentFilter) return false;
     if (!q) return true;
@@ -832,6 +991,9 @@ function renderHome() {
 }
 function showHome() {
   stopStoryReading();
+  phonicsOpen = false;
+  currentFilter = 'all';
+  syncFilterButtons();
   document.getElementById('stage-view').classList.add('view-hidden');
   document.getElementById('home-view').classList.remove('view-hidden');
   renderHome();
@@ -863,7 +1025,7 @@ function renderOverview() {
     ${currentStage.phrases.map(p => `
       <div class="phrase-card">
         <div><span class="phrase-tag">${p.tag}</span><div class="phrase-en">${p.en}</div><div class="phrase-ar">${p.ar}</div></div>
-        <button class="audio-btn" onclick='speak(${JSON.stringify(p.en)}, 0.78)'>🔊</button>
+        <button class="audio-btn" onclick='speak(${JSON.stringify(p.en)}, 0.82)'>🔊</button>
       </div>`).join('')}
   `;
 }
@@ -884,7 +1046,7 @@ function renderStories() {
         ${st.lines.map(([en, ar], i) => `
           <div class="shadow-row" id="shadow-row-${sIdx}-${i}">
             <div class="shadow-en">${i + 1}. ${en}</div>
-            <button class="line-audio-btn" title="نطق السطر" onclick='speak(${JSON.stringify(en)}, 0.78)'>🔊</button>
+            <button class="line-audio-btn" title="نطق السطر" onclick='speak(${JSON.stringify(en)}, 0.82)'>🔊</button>
             <div class="shadow-ar">${ar}</div>
           </div>
         `).join('')}
@@ -898,7 +1060,7 @@ function renderFlash() {
       <div class="flashcard" onclick="fcFlipped=!fcFlipped;renderFlash();">
         <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">${fcFlipped?'الترجمة العربية':'اضغط لقلب البطاقة'}</div>
         <div style="font-size:22px;font-weight:800;margin-bottom:14px;" class="${fcFlipped?'':'en'}">${fcFlipped?p.ar:p.en}</div>
-        <button class="btn btn-secondary" onclick='event.stopPropagation();speak(${JSON.stringify(p.en)},0.78)'>🔊 استماع</button>
+        <button class="btn btn-secondary" onclick='event.stopPropagation();speak(${JSON.stringify(p.en)},0.82)'>🔊 استماع</button>
       </div>
       <div style="display:flex;justify-content:center;gap:12px;margin-top:14px;">
         <button class="btn btn-back" onclick="fcIdx=(fcIdx-1+currentStage.phrases.length)%currentStage.phrases.length;fcFlipped=false;renderFlash();">→ السابق</button>
@@ -907,7 +1069,7 @@ function renderFlash() {
     </div>`;
 }
 function renderQuiz() {
-  const list = currentStage.phrases.slice(0, 4);
+  const list = currentStage.phrases.slice(0, 5);
   const box = document.getElementById('stage-content');
   if (quizIdx >= list.length) {
     if (!state.completed.includes(currentStage.id)) { state.completed.push(currentStage.id); state.xp += 50; saveState(); }
@@ -925,9 +1087,14 @@ function checkQuiz(btn, ok) {
   document.getElementById('quiz-fb').textContent = ok ? '✅ إجابة صحيحة!' : '❌ حاول مرة أخرى';
   setTimeout(() => { quizIdx++; renderQuiz(); }, 850);
 }
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
 mountEmblem();
 renderLetters();
 updateStats();
+syncFilterButtons();
 renderHome();
 </script>
 </body>
