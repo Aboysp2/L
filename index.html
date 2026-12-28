@@ -5,45 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لاباركوه انجلش | Labarkoh English</title>
 <link rel="icon" type="image/jpeg" href="1000093486.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --chad-blue: #002664;
+    --chad-blue-2: #0f4696;
     --chad-yellow: #FECB00;
     --chad-red: #C60C30;
-    --primary: #58cc02;
-    --primary-dark: #46a302;
-    --secondary: #1cb0f6;
-    --secondary-dark: #1899d6;
-    --accent: #ff9600;
-    --accent-dark: #e08200;
-    --danger: #ff4b4b;
-    --danger-dark: #ea2b2b;
-    --bg: #f7f9fc;
+    --primary: #16a34a;
+    --primary-dark: #15803d;
+    --secondary: #0284c7;
+    --danger: #dc2626;
+    --bg: #f3f6fb;
     --card: #ffffff;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --border: #e5e7eb;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: 'Cairo', sans-serif;
-    background: var(--bg);
+    background: radial-gradient(circle at top right, #e8effa 0%, var(--bg) 55%);
     color: var(--text);
     min-height: 100vh;
-    padding-bottom: 40px;
+    padding-bottom: 48px;
   }
   .en { font-family: 'Poppins', sans-serif; direction: ltr; unicode-bidi: embed; }
+
   header {
-    background: var(--card);
-    border-bottom: 2px solid var(--border);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 100;
-    padding: 12px 20px;
+    padding: 10px 18px;
+    box-shadow: 0 4px 18px rgba(0, 38, 100, 0.06);
   }
   .header-inner {
-    max-width: 960px;
+    max-width: 1040px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -51,202 +51,93 @@
     gap: 12px;
     flex-wrap: wrap;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-  }
-  .app-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--chad-yellow);
-    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-  }
-  .brand-title h1 {
-    font-size: 21px;
+  .stats { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .stat-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 13px;
     font-weight: 800;
-    line-height: 1.15;
-    background: linear-gradient(90deg, var(--chad-blue) 0%, var(--chad-blue) 34%, var(--chad-yellow) 34%, var(--chad-yellow) 67%, var(--chad-red) 67%, var(--chad-red) 100%);
+    font-size: 13px;
+    box-shadow: 0 2px 0 #e2e8f0;
+  }
+  .stat-pill.xp { color: #b45309; }
+  .stat-pill.streak { color: var(--chad-red); }
+  .stat-pill.done { color: var(--primary-dark); }
+
+  .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+  .brand-title { text-align: right; }
+  .brand-title h1 {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.2px;
+    background: linear-gradient(90deg, var(--chad-blue) 0%, var(--chad-blue) 35%, #d99b00 35%, #d99b00 66%, var(--chad-red) 66%, var(--chad-red) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  .brand-title span { font-size: 12px; color: var(--muted); font-family: 'Poppins', sans-serif; font-weight: 600; }
-  .stats { display: flex; gap: 10px; align-items: center; }
-  .stat-pill {
-    display: flex; align-items: center; gap: 6px;
-    background: var(--bg);
-    border: 2px solid var(--border);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-weight: 700;
-    font-size: 14px;
+  .brand-title span { font-size: 11.5px; color: var(--muted); font-family: 'Poppins', sans-serif; font-weight: 600; }
+  .app-icon {
+    width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+    border: 2.5px solid var(--chad-yellow); box-shadow: 0 3px 10px rgba(0,38,100,0.18); flex-shrink: 0;
   }
-  .stat-pill.xp { color: var(--accent-dark); }
-  .stat-pill.streak { color: var(--danger); }
-  .stat-pill.done { color: var(--primary-dark); }
-  .container { max-width: 960px; margin: 0 auto; padding: 20px; }
-  .hero {
-    background: linear-gradient(135deg, var(--chad-blue) 0%, #1454a8 100%);
-    color: white;
-    border-radius: 24px;
-    padding: 24px 28px;
-    margin-bottom: 24px;
-    box-shadow: 0 6px 0 #001944;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    border-bottom: 5px solid var(--chad-yellow);
-  }
-  .hero-left { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 260px; }
-  .hero-icon {
-    width: 74px; height: 74px; border-radius: 50%; object-fit: cover;
-    border: 3px solid var(--chad-yellow); flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-  }
-  .hero h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
-  .hero p { font-size: 15px; opacity: 0.95; max-width: 520px; }
-  .progress-wrap { min-width: 220px; background: rgba(255,255,255,0.18); border-radius: 16px; padding: 14px; }
-  .progress-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-  .progress-bar { height: 12px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
-  .progress-fill { height: 100%; background: var(--chad-yellow); border-radius: 999px; transition: width 0.4s ease; }
 
-  .search-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-  .search-input {
-    flex: 1; min-width: 220px;
-    padding: 12px 18px;
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 15px;
-    background: var(--card);
-    outline: none;
+  .container { max-width: 1040px; margin: 0 auto; padding: 20px 18px; }
+  .hero {
+    background: linear-gradient(125deg, var(--chad-blue) 0%, var(--chad-blue-2) 65%, #1d5ec4 100%);
+    color: white; border-radius: 26px; padding: 24px 26px; margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0, 38, 100, 0.22), 0 5px 0 #00163b;
+    border-bottom: 5px solid var(--chad-yellow);
+    display: grid; grid-template-columns: 240px 1fr auto; align-items: center; gap: 22px;
   }
-  .search-input:focus { border-color: var(--chad-blue); }
-  .filter-btn {
-    padding: 10px 16px;
-    border: 2px solid var(--border);
-    background: var(--card);
-    border-radius: 14px;
-    font-family: 'Cairo', sans-serif;
-    font-weight: 700;
-    color: var(--text);
-    cursor: pointer;
-    box-shadow: 0 3px 0 var(--border);
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-brand { justify-content: center; }
   }
-  .filter-btn.active {
-    background: var(--chad-blue);
-    color: white;
-    border-color: #001944;
-    box-shadow: 0 3px 0 #001944;
+  .progress-wrap { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 18px; padding: 14px 16px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+  .progress-bar { height: 12px; background: rgba(255, 255, 255, 0.25); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--chad-yellow), #ffe46b); border-radius: 999px; transition: width 0.4s ease; }
+  .hero-copy h2 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+  .hero-copy p { font-size: 14.5px; opacity: 0.94; line-height: 1.65; }
+  .hero-brand { display: flex; align-items: center; justify-content: flex-end; }
+  .hero-icon { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; border: 3px solid var(--chad-yellow); box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
+
+  .toolbar {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 20px;
+    padding: 10px 12px; margin-bottom: 24px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   }
+  .filter-btn { padding: 9px 15px; border: 1.5px solid transparent; background: #f8fafc; border-radius: 13px; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 13.5px; color: var(--text); cursor: pointer; }
+  .filter-btn.active { background: var(--chad-blue); color: #fff; box-shadow: 0 3px 0 #00163b; }
+  .search-input { flex: 1; min-width: 220px; padding: 10px 16px; border: 1.5px solid var(--border); border-radius: 13px; font-family: 'Cairo', sans-serif; font-size: 14px; background: #f8fafc; outline: none; text-align: right; }
 
   .unit-section { margin-bottom: 28px; }
-  .unit-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .unit-badge { padding: 4px 12px; border-radius: 999px; color: white; font-size: 12px; font-weight: 800; }
-  .unit-title { font-size: 18px; font-weight: 800; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+  .unit-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .unit-badge { padding: 4px 12px; border-radius: 999px; color: #fff; font-size: 12px; font-weight: 800; font-family: 'Poppins', sans-serif; }
+  .unit-title { font-size: 18px; font-weight: 900; color: var(--chad-blue); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
   .lesson-card {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 18px;
-    padding: 16px;
-    cursor: pointer;
-    box-shadow: 0 4px 0 var(--border);
-    transition: transform 0.12s, border-color 0.12s;
-    display: flex; flex-direction: column; gap: 8px;
-    position: relative;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 20px; padding: 18px 16px;
+    cursor: pointer; box-shadow: 0 4px 0 #e2e8f0; transition: transform 0.14s ease, border-color 0.14s ease;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px; position: relative;
   }
-  .lesson-card:hover { transform: translateY(-2px); border-color: var(--secondary); }
+  .lesson-card:hover { transform: translateY(-3px); border-color: var(--chad-blue-2); }
   .lesson-card.completed { border-color: var(--primary); }
-  .lesson-icon {
-    width: 44px; height: 44px; border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; background: #eef6ff;
-  }
-  .lesson-check {
-    position: absolute; top: 12px; left: 12px;
-    background: var(--primary); color: white;
-    width: 24px; height: 24px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 800;
-  }
-  .lesson-card h3 { font-size: 15px; font-weight: 800; }
-  .lesson-card .en-sub { font-size: 12px; color: var(--muted); font-family: 'Poppins', sans-serif; direction: ltr; text-align: right; }
-  .lesson-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
-
-  .view-hidden { display: none !important; }
-  .lesson-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-  .btn {
-    border: none; border-radius: 14px; padding: 10px 18px;
-    font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 14px; cursor: pointer;
-  }
-  .btn-back { background: var(--card); border: 2px solid var(--border); color: var(--text); box-shadow: 0 3px 0 var(--border); }
-  .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 0 var(--primary-dark); }
-  .btn-secondary { background: var(--secondary); color: white; box-shadow: 0 4px 0 var(--secondary-dark); }
-  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tab-btn {
-    padding: 9px 18px; border-radius: 14px; border: 2px solid var(--border);
-    background: var(--card); font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer;
-  }
-  .tab-btn.active { background: var(--accent); color: white; border-color: var(--accent-dark); }
-  .tip-box { background: #fff8e6; border: 2px solid #ffd666; border-radius: 16px; padding: 14px 18px; margin-bottom: 18px; font-size: 14px; }
-  .phrase-card {
-    background: var(--card); border: 2px solid var(--border); border-radius: 18px;
-    padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 3px 0 var(--border);
-    display: flex; justify-content: space-between; align-items: center; gap: 14px;
-  }
-  .phrase-content { flex: 1; }
-  .phrase-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #eef6ff; color: var(--chad-blue); margin-bottom: 6px; }
-  .phrase-en { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 600; color: #111827; direction: ltr; text-align: left; margin-bottom: 4px; }
-  .phrase-ar { font-size: 15px; color: #374151; font-weight: 600; }
-  .audio-btns { display: flex; flex-direction: column; gap: 6px; }
-  .audio-btn {
-    width: 42px; height: 42px; border-radius: 12px; border: 2px solid var(--secondary);
-    background: #eaf7ff; color: var(--secondary-dark); font-size: 18px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .audio-btn.slow { font-size: 12px; font-weight: 800; height: 28px; }
-  .flashcard-wrap { max-width: 520px; margin: 20px auto; }
-  .flashcard {
-    background: var(--card); border: 3px solid var(--chad-blue); border-radius: 26px;
-    min-height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 30px; text-align: center; cursor: pointer; box-shadow: 0 8px 0 #cbd9ef;
-  }
-  .fc-hint { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-  .fc-main { font-size: 26px; font-weight: 700; margin-bottom: 12px; }
-  .fc-controls { display: flex; justify-content: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
-  .quiz-box { max-width: 600px; margin: 10px auto; background: var(--card); border: 2px solid var(--border); border-radius: 24px; padding: 26px; box-shadow: 0 6px 0 var(--border); }
-  .quiz-q { font-size: 20px; font-weight: 800; margin-bottom: 18px; text-align: center; }
-  .quiz-options { display: grid; gap: 10px; }
-  .quiz-opt { padding: 14px 18px; border: 2px solid var(--border); border-radius: 16px; background: var(--card); font-family: 'Cairo', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; text-align: center; }
-  .quiz-opt.correct { background: #d7ffb8; border-color: var(--primary); color: var(--primary-dark); }
-  .quiz-opt.wrong { background: #ffdfe0; border-color: var(--danger); color: var(--danger-dark); }
-  .quiz-feedback { margin-top: 16px; text-align: center; font-weight: 800; font-size: 16px; }
+  .lesson-check { position: absolute; top: 12px; left: 12px; background: var(--primary); color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; }
+  .lesson-icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; background: #eff6ff; }
+  .lesson-card h3 { font-size: 15.5px; font-weight: 800; }
+  .lesson-card .en-sub { font-size: 12px; color: var(--muted); font-family: 'Poppins', sans-serif; direction: ltr; width: 100%; text-align: left; }
+  .lesson-meta { width: 100%; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border); }
 
   footer {
-    max-width: 960px;
-    margin: 36px auto 0;
-    padding: 18px 20px;
-    background: var(--card);
-    border-top: 4px solid var(--chad-red);
-    border-radius: 18px;
-    text-align: center;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    max-width: 1040px; margin: 36px auto 0; padding: 18px 20px;
+    background: var(--card); border-top: 4px solid var(--chad-red);
+    border-radius: 20px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.05);
   }
-  .chad-flag-bar {
-    display: flex;
-    height: 6px;
-    width: 140px;
-    margin: 0 auto 10px;
-    border-radius: 999px;
-    overflow: hidden;
-  }
+  .chad-flag-bar { display: flex; height: 6px; width: 150px; margin: 0 auto 10px; border-radius: 999px; overflow: hidden; }
   .chad-flag-bar span:nth-child(1) { flex: 1; background: var(--chad-blue); }
   .chad-flag-bar span:nth-child(2) { flex: 1; background: var(--chad-yellow); }
   .chad-flag-bar span:nth-child(3) { flex: 1; background: var(--chad-red); }
@@ -254,344 +145,46 @@
 </style>
 </head>
 <body>
-
 <header>
   <div class="header-inner">
-    <div class="brand" onclick="showHome()">
-      <img class="app-icon" src="1000093486.jpg" alt="أيقونة لاباركوه انجلش">
+    <div class="stats">
+      <div class="stat-pill done">✅ <span id="stat-done">0</span>/40</div>
+      <div class="stat-pill xp">⭐ <span id="stat-xp">0</span> XP</div>
+      <div class="stat-pill streak">🔥 <span id="stat-streak">1</span></div>
+    </div>
+    <div class="brand">
       <div class="brand-title">
         <h1>لاباركوه انجلش</h1>
         <span>Labarkoh English • 650+ Phrases</span>
       </div>
-    </div>
-    <div class="stats">
-      <div class="stat-pill streak" title="السلسلة اليومية">🔥 <span id="stat-streak">1</span></div>
-      <div class="stat-pill xp" title="نقاط الخبرة">⭐ <span id="stat-xp">0</span> XP</div>
-      <div class="stat-pill done" title="الدروس المكتملة">✅ <span id="stat-done">0</span>/40</div>
+      <img class="app-icon" src="1000093486.jpg" alt="أيقونة لاباركوه انجلش">
     </div>
   </div>
 </header>
-
 <div class="container">
-  <div id="home-view">
-    <div class="hero">
-      <div class="hero-left">
-        <img class="hero-icon" src="1000093486.jpg" alt="شعار لاباركوه انجلش">
-        <div>
-          <h2>تعلّم الإنجليزية اليومية بذكاء! 🚀</h2>
-          <p>جميع دروس وعبارات كتاب <strong>650+ English Phrases for Everyday Speaking</strong> (40 موضوعاً حقيقياً) في تطبيق تفاعلي واحد مع النطق الصوتي، البطاقات التعليمية، والاختبارات السريعة.</p>
-        </div>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-label">
-          <span>تقدّمك الكلي</span>
-          <span id="progress-pct">0%</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
-        </div>
-      </div>
+  <div class="hero">
+    <div class="progress-wrap">
+      <div class="progress-label"><span>تقدّمك الكلي</span><span>0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
     </div>
-
-    <div class="search-bar">
-      <input type="text" id="search-input" class="search-input" placeholder="ابحث عن درس أو موضوع (مثلاً: المطعم، السفر، التحيات، Weather...)" oninput="renderHome()">
-      <button class="filter-btn active" onclick="setFilter('all', this)">الكل (40)</button>
-      <button class="filter-btn" onclick="setFilter('unit1', this)">الأساسيات</button>
-      <button class="filter-btn" onclick="setFilter('unit2', this)">الحياة اليومية</button>
-      <button class="filter-btn" onclick="setFilter('unit3', this)">التسوّق والخدمات</button>
-      <button class="filter-btn" onclick="setFilter('unit4', this)">المحادثة المتقدمة</button>
+    <div class="hero-copy">
+      <h2>تعلّم الإنجليزية اليومية بذكاء! 🚀</h2>
+      <p>جميع دروس وعبارات كتاب <strong>650+ English Phrases for Everyday Speaking</strong> (40 موضوعاً حقيقياً) في تطبيق تفاعلي واحد مع النطق الصوتي، البطاقات التعليمية، والاختبارات السريعة.</p>
     </div>
-
-    <div id="units-container"></div>
+    <div class="hero-brand"><img class="hero-icon" src="1000093486.jpg" alt="شعار لاباركوه انجلش"></div>
   </div>
-
-  <div id="lesson-view" class="view-hidden">
-    <div class="lesson-topbar">
-      <button class="btn btn-back" onclick="showHome()">← العودة للدروس</button>
-      <div class="tabs">
-        <button class="tab-btn active" id="tab-learn" onclick="switchTab('learn')">📖 الشرح والعبارات</button>
-        <button class="tab-btn" id="tab-flash" onclick="switchTab('flash')">🃏 البطاقات</button>
-        <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">🧠 الاختبار</button>
-      </div>
-    </div>
-    <div id="lesson-header" style="margin-bottom:16px;"></div>
-    <div id="lesson-content"></div>
+  <div class="toolbar">
+    <button class="filter-btn active">الكل (40)</button>
+    <button class="filter-btn">الأساسيات</button>
+    <button class="filter-btn">الحياة اليومية</button>
+    <button class="filter-btn">التسوّق والخدمات</button>
+    <button class="filter-btn">المحادثة المتقدمة</button>
+    <input type="text" class="search-input" placeholder="ابحث عن درس أو موضوع (مثلاً: المطعم، السفر، التحيات...)">
   </div>
 </div>
-
 <footer>
   <div class="chad-flag-bar"><span></span><span></span><span></span></div>
   <p>تم تطوير هذا البرنامج في مركز لاباركوه التشادي للغات</p>
 </footer>
-
-<script>
-const UNITS = [
-  { id: 'unit1', title: 'المرحلة 1: الأساسيات والتعارف', badge: 'Unit 1', color: '#002664' },
-  { id: 'unit2', title: 'المرحلة 2: الروتين والحياة اليومية', badge: 'Unit 2', color: '#1cb0f6' },
-  { id: 'unit3', title: 'المرحلة 3: الأماكن والتسوق والخدمات', badge: 'Unit 3', color: '#FECB00' },
-  { id: 'unit4', title: 'المرحلة 4: المحادثة المتقدمة والتعبير عن الرأي', badge: 'Unit 4', color: '#C60C30' }
-];
-
-const LESSONS = [
-  { id:1, unit:'unit1', icon:'👋', title:'التحية والترحيب', en:'Greeting Someone', tip:'في المواقف الرسمية نصافح باليد، ومع الأصدقاء نستخدم العبارات غير الرسمية.', phrases:[
-    {t:'رسمي', en:'Hello! How are you?', ar:'مرحباً! كيف حالك؟'},
-    {t:'رسمي', en:'Good Morning!', ar:'صباح الخير!'},
-    {t:'غير رسمي', en:"What's up?", ar:'ما الأخبار؟ / كيف الحال؟'},
-    {t:'غير رسمي', en:"How's it going?", ar:'كيف تمضي الأمور؟'}
-  ]},
-  { id:2, unit:'unit1', icon:'🫡', title:'الوداع', en:'Saying Good-Bye', tip:'تختلف طريقة الوداع حسب درجة القرب بينك وبين الشخص.', phrases:[
-    {t:'رسمي', en:'Good-Bye. Have a nice day!', ar:'وداعاً. أتمنى لك يوماً سعيداً!'},
-    {t:'غير رسمي', en:'See you later!', ar:'أراك لاحقاً!'},
-    {t:'غير رسمي', en:'Take care.', ar:'اعتنِ بنفسك.'}
-  ]},
-  { id:3, unit:'unit1', icon:'🤝', title:'تقديم النفس والآخرين', en:'Introductions', tip:'عند تقديم شخص آخر، أضف معلومة صغيرة مثل وظيفته.', phrases:[
-    {t:'تقديم النفس', en:"Hello, I'm Elizabeth.", ar:'مرحباً، أنا إليزابيث.'},
-    {t:'تقديم آخر', en:"I'd like to introduce you to Carl.", ar:'أود أن أقدمك إلى كارل.'}
-  ]},
-  { id:4, unit:'unit1', icon:'❤️', title:'التحدث عمّا تحب', en:'Talking about Likes', tip:'استخدم I love أو I adore للتأكيد على شدة إعجابك.', phrases:[
-    {t:'عبارة', en:'I like pizza.', ar:'أحب البيتزا.'},
-    {t:'عبارة', en:'I love learning new things.', ar:'أحب تعلم أشياء جديدة.'}
-  ]},
-  { id:5, unit:'unit1', icon:'👎', title:'التحدث عمّا لا تحب', en:'Talking about Dislikes', tip:'كلمة dislike صحيحة لكنها أقل شيوعاً من don\'t like.', phrases:[
-    {t:'عبارة', en:"I don't like fish.", ar:'لا أحب السمك.'},
-    {t:'عبارة', en:'I hate bugs.', ar:'أكره الحشرات.'}
-  ]},
-  { id:6, unit:'unit1', icon:'💼', title:'العمل والوظيفة', en:'What do you do? / Jobs', tip:'السؤال الأكثر شيوعاً هو What do you do?.', phrases:[
-    {t:'سؤال', en:'What do you do?', ar:'ما هي مهنتك؟'},
-    {t:'إجابة', en:"I'm a teacher.", ar:'أنا معلم.'}
-  ]},
-  { id:7, unit:'unit1', icon:'⏱️', title:'ماذا تفعل الآن؟', en:'What Are You Doing Right Now?', tip:'استخدم I am + verb + ing.', phrases:[
-    {t:'عبارة', en:'I am practicing English.', ar:'أنا أتدرب على الإنجليزية.'},
-    {t:'رد مختصر', en:'Nothing much.', ar:'لا شيء يذكر.'}
-  ]},
-  { id:8, unit:'unit1', icon:'⏮️', title:'التحدث عن الماضي', en:'Talking about the Past', tip:'اربط الفعل الماضي بكلمات زمنية مثل yesterday.', phrases:[
-    {t:'جملة', en:'I went to work.', ar:'ذهبت إلى العمل.'},
-    {t:'جملة', en:'I saw a movie.', ar:'شاهدت فيلماً.'}
-  ]},
-  { id:9, unit:'unit1', icon:'⏭️', title:'التحدث عن المستقبل', en:'Talking about the Future', tip:'استخدم I will أو I am going to.', phrases:[
-    {t:'جملة', en:'I will go on vacation in June.', ar:'سأذهب في إجازة في يونيو.'},
-    {t:'جملة', en:'Tomorrow I am going swimming.', ar:'غداً سأذهب للسباحة.'}
-  ]},
-  { id:10, unit:'unit1', icon:'🌍', title:'من أين أنت؟ والجنسيات', en:'Where are you from?', tip:'اذكر بلدك أو مدينتك.', phrases:[
-    {t:'أصل', en:'I am from Chad.', ar:'أنا من تشاد.'},
-    {t:'سكن', en:'Where do you live now?', ar:'أين تعيش الآن؟'}
-  ]},
-  { id:11, unit:'unit2', icon:'⏰', title:'الروتين اليومي', en:'Routines', tip:'استخدم every day أو three times a week.', phrases:[
-    {t:'روتين', en:'I wake up at 7am.', ar:'أستيقظ الساعة 7 صباحاً.'},
-    {t:'روتين', en:'I drink coffee every morning.', ar:'أشرب القهوة كل صباح.'}
-  ]},
-  { id:12, unit:'unit2', icon:'🎨', title:'الهوايات ووقت الفراغ', en:'Hobbies & Free Time', tip:'اسأل What do you like to do for fun?.', phrases:[
-    {t:'سؤال', en:'What do you like to do for fun?', ar:'ماذا تحب أن تفعل للمتعة؟'},
-    {t:'جملة', en:'I like to read novels.', ar:'أحب قراءة الروايات.'}
-  ]},
-  { id:13, unit:'unit2', icon:'👨‍👩‍👧‍👦', title:'العائلة', en:'Family', tip:'siblings تعني الإخوة والأخوات.', phrases:[
-    {t:'سؤال', en:'How many children do you have?', ar:'كم عدد أطفالك؟'},
-    {t:'جملة', en:'I have a large family.', ar:'لدي عائلة كبيرة.'}
-  ]},
-  { id:14, unit:'unit2', icon:'💬', title:'العلاقات الاجتماعية', en:'Relationships', tip:'موضوع حساس يُفضل تجنبه في البداية.', phrases:[
-    {t:'مفردات', en:'Single / Married', ar:'أعزب / متزوج'},
-    {t:'سؤال', en:'How long have you been married?', ar:'منذ متى وأنتما متزوجان؟'}
-  ]},
-  { id:15, unit:'unit2', icon:'🧑‍🦱', title:'الصفات الشخصية والمظهر', en:'Personal Characteristics', tip:'استخدم overweight بدلاً من fat.', phrases:[
-    {t:'شخصية', en:'Hard-worker / Easy-going', ar:'مجتهد / مرن'},
-    {t:'مظهر', en:'Tall / Short', ar:'طويل / قصير'}
-  ]},
-  { id:16, unit:'unit2', icon:'🍕', title:'الطعام والطبخ', en:'Food', tip:'الحديث عن الطعام سهل وممتع.', phrases:[
-    {t:'جملة', en:'This is delicious.', ar:'هذا لذيذ جداً.'},
-    {t:'سؤال', en:"What's your favorite food?", ar:'ما هو طعامك المفضل؟'}
-  ]},
-  { id:17, unit:'unit2', icon:'☀️', title:'الطقس والفصول', en:'Weather', tip:'موضوع شائع لبدء المحادثات.', phrases:[
-    {t:'وصف', en:"It's sunny today.", ar:'الجو مشمس اليوم.'},
-    {t:'سؤال', en:"What's the weather like today?", ar:'كيف هو الطقس اليوم؟'}
-  ]},
-  { id:18, unit:'unit2', icon:'🚌', title:'المواصلات', en:'Transportation', tip:'commute تعني التنقل اليومي للعمل.', phrases:[
-    {t:'جملة', en:'I take the bus to work.', ar:'أركب الحافلة للعمل.'},
-    {t:'سؤال', en:'What time does the next bus come?', ar:'متى تصل الحافلة القادمة؟'}
-  ]},
-  { id:19, unit:'unit2', icon:'🕒', title:'إخبار الوقت', en:'Telling Time', tip:'اذكر الوقت بوضوح.', phrases:[
-    {t:'وقت', en:"It's two o'clock.", ar:'الساعة الثانية تماماً.'},
-    {t:'سؤال', en:'What time is it?', ar:'كم الساعة؟'}
-  ]},
-  { id:20, unit:'unit2', icon:'🧭', title:'الاتجاهات', en:'Directions', tip:'احفظ straight و opposite و between.', phrases:[
-    {t:'سؤال', en:'Excuse me, where is the bank?', ar:'عفواً، أين البنك؟'},
-    {t:'وصف', en:'Go straight and turn right.', ar:'سر مباشرة وانعطف يميناً.'}
-  ]},
-  { id:21, unit:'unit3', icon:'📅', title:'التقويم والأيام والتواريخ', en:'Calendar', tip:'أيام الأسبوع والأشهر تبدأ بحرف كبير.', phrases:[
-    {t:'تاريخ', en:'Today is Monday.', ar:'اليوم هو الاثنين.'},
-    {t:'سؤال', en:"What is today's date?", ar:'ما هو تاريخ اليوم؟'}
-  ]},
-  { id:22, unit:'unit3', icon:'🔢', title:'الأرقام والأسعار', en:'Numbers', tip:'How many للعدد و How much للسعر.', phrases:[
-    {t:'سعر', en:'How much does it cost?', ar:'كم سعر هذا؟'},
-    {t:'عدد', en:'How many eggs are in a dozen?', ar:'كم عدد البيض في الدرزن؟'}
-  ]},
-  { id:23, unit:'unit3', icon:'🎬', title:'التلفاز والأفلام', en:'TV & Movies', tip:'sequel تعني الجزء الثاني.', phrases:[
-    {t:'سؤال', en:'Did you like the ending?', ar:'هل أعجبتك النهاية؟'},
-    {t:'جملة', en:'It was a great movie.', ar:'كان فيلماً رائعاً.'}
-  ]},
-  { id:24, unit:'unit3', icon:'🏠', title:'الأحياء والمنازل', en:'Neighborhoods and Houses', tip:'تعرف على أنواع السكن.', phrases:[
-    {t:'جملة', en:'I rent an apartment.', ar:'أستأجر شقة.'},
-    {t:'مفردات', en:'Roommate', ar:'شريك سكن'}
-  ]},
-  { id:25, unit:'unit3', icon:'🛒', title:'تسوق البقالة', en:'Grocery Shopping', tip:'اسأل عن الأقسام والممرات.', phrases:[
-    {t:'سؤال', en:'Where can I find the dairy section?', ar:'أين أجد قسم الألبان؟'},
-    {t:'سؤال', en:'Do you have any coupons?', ar:'هل لديك كوبونات؟'}
-  ]},
-  { id:26, unit:'unit3', icon:'☕', title:'المطعم والمقهى', en:'Restaurant or Coffee Shop', tip:'البقشيش في أمريكا غالباً 15%-20%.', phrases:[
-    {t:'طلب', en:'What do you recommend?', ar:'بماذا تنصح؟'},
-    {t:'دفع', en:'Could I have the bill please?', ar:'الفاتورة من فضلك؟'}
-  ]},
-  { id:27, unit:'unit3', icon:'👕', title:'الملابس والأحذية', en:'Clothes and Shoes', tip:'اسأل عن المقاس وغرفة القياس.', phrases:[
-    {t:'قياس', en:'Can I try this on?', ar:'هل يمكنني تجربته؟'},
-    {t:'ملاءمة', en:"It's too big.", ar:'إنه كبير جداً.'}
-  ]},
-  { id:28, unit:'unit3', icon:'🏥', title:'المرض والأطباء والمستشفى', en:'Being Sick, Doctors and Hospitals', tip:'صف الأعراض بوضوح.', phrases:[
-    {t:'مشكلة', en:'I feel sick.', ar:'أشعر بالمرض.'},
-    {t:'سؤال', en:'Where does it hurt?', ar:'أين يؤلمك؟'}
-  ]},
-  { id:29, unit:'unit3', icon:'🚨', title:'الجريمة والأمان والشرطة', en:'Crime, Safety and Police', tip:'في الطوارئ اتصل بالرقم المخصص.', phrases:[
-    {t:'طوارئ', en:'Call the Police!', ar:'اتصل بالشرطة!'},
-    {t:'بلاغ', en:'There is a fire.', ar:'يوجد حريق.'}
-  ]},
-  { id:30, unit:'unit3', icon:'💡', title:'المشاكل وتقديم النصيحة', en:'Problems / Advice', tip:'If I were you, I would...', phrases:[
-    {t:'سؤال', en:"What's wrong?", ar:'ما الخطب؟'},
-    {t:'نصيحة', en:'You should rest.', ar:'يجب أن ترتاح.'}
-  ]},
-  { id:31, unit:'unit4', icon:'📆', title:'التخطيط وتقديم الأعذار', en:'Making Plans / Excuses', tip:'الاعتذار بلباقة أفضل من الرفض الجاف.', phrases:[
-    {t:'سؤال', en:'Do you want to go to the movies?', ar:'هل تريد الذهاب للسينما؟'},
-    {t:'عذر', en:"I'm busy that day.", ar:'أنا مشغول ذلك اليوم.'}
-  ]},
-  { id:32, unit:'unit4', icon:'✉️', title:'الدعوات والرد عليها', en:'Invitations', tip:'RSVP تعني تأكيد الحضور.', phrases:[
-    {t:'دعوة', en:'Are you free on Sunday?', ar:'هل أنت متفرغ يوم الأحد؟'},
-    {t:'اعتذار', en:"I'm sorry I can't.", ar:'آسف لا أستطيع.'}
-  ]},
-  { id:33, unit:'unit4', icon:'😊', title:'التعبير عن المشاعر', en:'Talking about Your Feelings', tip:'under the weather تعني وعكة خفيفة.', phrases:[
-    {t:'شعور', en:"I'm a little under the weather.", ar:'أشعر بقليل من التعب.'},
-    {t:'شعور', en:"I'm excited!", ar:'أنا متحمس!'}
-  ]},
-  { id:34, unit:'unit4', icon:'🤝', title:'الاتفاق والاختلاف', en:'Agreeing and Disagreeing', tip:'Me too للمثبت و Me neither للمنفي.', phrases:[
-    {t:'اتفاق', en:'Me too.', ar:'وأنا أيضاً.'},
-    {t:'اتفاق منفي', en:'Me neither.', ar:'ولا أنا أيضاً.'}
-  ]},
-  { id:35, unit:'unit4', icon:'⚖️', title:'التشابه والاختلاف', en:'Similarities and Differences', tip:'قارن باستخدام similar to أو bigger than.', phrases:[
-    {t:'تشابه', en:'This is similar to that.', ar:'هذا يشبه ذاك.'},
-    {t:'اختلاف', en:'This one is better.', ar:'هذا أفضل.'}
-  ]},
-  { id:36, unit:'unit4', icon:'🗣️', title:'إبداء الرأي', en:'Stating Your Opinion', tip:'نوّع عبارات الرأي.', phrases:[
-    {t:'رأي', en:'In my opinion...', ar:'في رأيي...'},
-    {t:'رأي', en:'Personally, I think...', ar:'شخصياً، أعتقد...'}
-  ]},
-  { id:37, unit:'unit4', icon:'😤', title:'الشكوى بأدب', en:'Complaining', tip:'ابدأ بعبارة لطيفة.', phrases:[
-    {t:'شكوى', en:"I'm sorry to bother you...", ar:'آسف لإزعاجك...'},
-    {t:'شكوى', en:'This food is cold.', ar:'هذا الطعام بارد.'}
-  ]},
-  { id:38, unit:'unit4', icon:'🙏', title:'طلب المعلومات والأشياء بلطف', en:'Requesting Information', tip:'استخدم Could you please.', phrases:[
-    {t:'طلب', en:'Could you please say that again?', ar:'هل يمكنك إعادة ذلك؟'},
-    {t:'طلب', en:'Would you mind closing the door?', ar:'هل تمانع إغلاق الباب؟'}
-  ]},
-  { id:39, unit:'unit4', icon:'❓', title:'طرح الأسئلة', en:'Asking Questions', tip:'Who, What, Where, When, Why, How.', phrases:[
-    {t:'سؤال', en:'Is this yours?', ar:'هل هذا لك؟'},
-    {t:'سؤال', en:'Did you see the movie?', ar:'هل شاهدت الفيلم؟'}
-  ]},
-  { id:40, unit:'unit4', icon:'😮', title:'أصوات التعجب التلقائية', en:'Interjections', tip:'تعطي كلامك طابعاً طبيعياً.', phrases:[
-    {t:'تعجب', en:'Just kidding!', ar:'أمزح فقط!'},
-    {t:'تعجب', en:'Wow!', ar:'واو!'}
-  ]}
-];
-
-let state = JSON.parse(localStorage.getItem('labarkoh_state') || '{"xp":0,"completed":[],"streak":1}');
-let currentFilter = 'all', currentLesson = null, fcIndex = 0, fcFlipped = false, quizIndex = 0, quizScore = 0;
-
-function saveState() { localStorage.setItem('labarkoh_state', JSON.stringify(state)); updateStats(); }
-function updateStats() {
-  document.getElementById('stat-xp').textContent = state.xp;
-  document.getElementById('stat-streak').textContent = state.streak;
-  document.getElementById('stat-done').textContent = state.completed.length;
-  const pct = Math.round((state.completed.length / LESSONS.length) * 100);
-  document.getElementById('progress-pct').textContent = pct + '%';
-  document.getElementById('progress-fill').style.width = pct + '%';
-}
-function speak(text, rate = 1.0) {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US'; u.rate = rate;
-  window.speechSynthesis.speak(u);
-}
-function setFilter(f, btn) {
-  currentFilter = f;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderHome();
-}
-function renderHome() {
-  const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
-  const container = document.getElementById('units-container');
-  container.innerHTML = '';
-  UNITS.forEach(u => {
-    if (currentFilter !== 'all' && currentFilter !== u.id) return;
-    const lessons = LESSONS.filter(l => l.unit === u.id && (!q || l.title.toLowerCase().includes(q) || l.en.toLowerCase().includes(q)));
-    if (!lessons.length) return;
-    const sec = document.createElement('div');
-    sec.className = 'unit-section';
-    sec.innerHTML = `
-      <div class="unit-header"><span class="unit-badge" style="background:${u.color}">${u.badge}</span><span class="unit-title">${u.title}</span></div>
-      <div class="grid">${lessons.map(l => {
-        const done = state.completed.includes(l.id);
-        return `<div class="lesson-card ${done ? 'completed' : ''}" onclick="openLesson(${l.id})">
-          ${done ? '<div class="lesson-check">✓</div>' : ''}
-          <div class="lesson-icon">${l.icon}</div><h3>${l.title}</h3><div class="en-sub">${l.en}</div>
-          <div class="lesson-meta"><span>درس ${l.id}</span><span>${l.phrases.length} عبارات</span></div>
-        </div>`;
-      }).join('')}</div>`;
-    container.appendChild(sec);
-  });
-}
-function showHome() { document.getElementById('lesson-view').classList.add('view-hidden'); document.getElementById('home-view').classList.remove('view-hidden'); renderHome(); }
-function openLesson(id) {
-  currentLesson = LESSONS.find(l => l.id === id);
-  fcIndex = 0; fcFlipped = false; quizIndex = 0; quizScore = 0;
-  document.getElementById('home-view').classList.add('view-hidden');
-  document.getElementById('lesson-view').classList.remove('view-hidden');
-  document.getElementById('lesson-header').innerHTML = `<h2 style="font-size:24px;font-weight:800;">${currentLesson.icon} ${currentLesson.title} <span class="en" style="color:var(--muted);font-size:16px;">(${currentLesson.en})</span></h2>`;
-  switchTab('learn');
-}
-function switchTab(tab) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + tab).classList.add('active');
-  if (tab === 'learn') renderLearn();
-  if (tab === 'flash') renderFlash();
-  if (tab === 'quiz') { quizIndex = 0; quizScore = 0; renderQuiz(); }
-}
-function renderLearn() {
-  document.getElementById('lesson-content').innerHTML = `
-    <div class="tip-box"><strong>💡 نصيحة الكتاب:</strong> ${currentLesson.tip}</div>
-    ${currentLesson.phrases.map(p => `<div class="phrase-card"><div class="phrase-content"><span class="phrase-tag">${p.t}</span><div class="phrase-en">${p.en}</div><div class="phrase-ar">${p.ar}</div></div><div class="audio-btns"><button class="audio-btn" onclick='speak(${JSON.stringify(p.en)}, 1.0)'>🔊</button><button class="audio-btn slow" onclick='speak(${JSON.stringify(p.en)}, 0.65)'>بطيء</button></div></div>`).join('')}
-  `;
-}
-function renderFlash() {
-  const p = currentLesson.phrases[fcIndex];
-  document.getElementById('lesson-content').innerHTML = `<div class="flashcard-wrap"><div class="flashcard" onclick="fcFlipped=!fcFlipped;renderFlash();"><div class="fc-hint">${fcFlipped?'الترجمة العربية':'اضغط لقلب البطاقة'}</div><div class="fc-main ${fcFlipped?'':'en'}">${fcFlipped?p.ar:p.en}</div><button class="btn btn-secondary" onclick='event.stopPropagation();speak(${JSON.stringify(p.en)},1.0)'>🔊 استماع</button></div><div class="fc-controls"><button class="btn btn-back" onclick="fcIndex=(fcIndex-1+currentLesson.phrases.length)%currentLesson.phrases.length;fcFlipped=false;renderFlash();">→ السابق</button><button class="btn btn-primary" onclick="fcIndex=(fcIndex+1)%currentLesson.phrases.length;fcFlipped=false;renderFlash();">التالي ←</button></div></div>`;
-}
-function renderQuiz() {
-  const phrases = currentLesson.phrases, box = document.getElementById('lesson-content');
-  if (quizIndex >= phrases.length) {
-    if (!state.completed.includes(currentLesson.id)) { state.completed.push(currentLesson.id); state.xp += 25 + quizScore * 5; saveState(); }
-    box.innerHTML = `<div class="quiz-box" style="text-align:center;"><h2>🎉 أحسنت!</h2><p style="margin:12px 0;">نتيجتك: ${quizScore} من ${phrases.length}</p><button class="btn btn-primary" onclick="showHome()">العودة للدروس</button></div>`;
-    return;
-  }
-  const target = phrases[quizIndex];
-  const opts = [target, ...phrases.filter(x => x.ar !== target.ar)].slice(0, 4).sort(() => Math.random() - 0.5);
-  box.innerHTML = `<div class="quiz-box"><div class="quiz-q">ما معنى: <span class="en">${target.en}</span></div><div class="quiz-options">${opts.map(o => `<button class="quiz-opt" onclick="checkQuiz(this,${o.ar===target.ar})">${o.ar}</button>`).join('')}</div><div id="quiz-fb" class="quiz-feedback"></div></div>`;
-}
-function checkQuiz(btn, ok) {
-  document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
-  btn.classList.add(ok ? 'correct' : 'wrong');
-  if (ok) quizScore++;
-  document.getElementById('quiz-fb').textContent = ok ? '✅ إجابة صحيحة!' : '❌ حاول مرة أخرى';
-  setTimeout(() => { quizIndex++; renderQuiz(); }, 900);
-}
-updateStats();
-renderHome();
-</script>
 </body>
 </html>
